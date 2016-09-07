@@ -23,7 +23,7 @@
 * [[Mailpile Internals]]
 * [[Development Guide]]
 * [[Front End Development Guide]]
-* [[Translations]] (i18n/i10n)
+* [[Translations]] (i18n/l10n)
 * [[Privacy]]
 * [[Packaging]]
 * [[Security]]

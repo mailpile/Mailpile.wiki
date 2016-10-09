@@ -15,8 +15,13 @@ where ["log"] is a list of types of debug messages you want to see printed out. 
 
 * log
 * http
+
+## Testing
+
 * compose
 * sendmail
+
+See also [Debugging actual data](Debugging-actual-data)
 
 ## Writing plugins
 * Look at the [[Plugin API]]

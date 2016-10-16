@@ -165,6 +165,40 @@ $HTTP["url"] =~ "^/email" {
 ``` 
 **But:** This has not been teste and need to be revised by another nice community member. ;)
 
+### Using nodejs with express middleware and http-proxy module
+
+```
+var fs = require('fs');
+var https = require('https');
+var http = require('http');
+var express = require('express');
+var httpProxy = require('http-proxy');
+var apiProxy = httpProxy.createProxyServer();
+var mailPileServer = 'http://localhost:33411'
+
+var securePort = 443;
+var port = 80;
+var secureApp = express();
+var redirectApp = express();
+
+var options = {
+    key: fs.readFileSync('ca.key'),// or your .PEM files
+    cert: fs.readFileSync('ca.crt')
+};
+
+redirectApp.use('*', function(req,res){ res.redirect('https://www.example.com'+req.baseUrl); });
+secureApp.use('/',function(req,res){ apiProxy.web(req, res, {target: mailPileServer}); });
+
+try{
+	http.createServer(redirectApp).listen(port,function(){ console.log('https redirection is now running'); });
+	https.createServer(options,secureApp).listen(securePort,function(){ console.log('secure server listening on port '+port); });
+}catch(err){
+	console.log('error creating server: '+err);
+}
+
+```
+
+
 ### Serving from a Sub Directory
 
 If you want to serve Mailpile from a subdirectory `your-domain.com/email` you need to specify the path in your proxy server's configuration file, but you also need to tell Mailpile about this. 

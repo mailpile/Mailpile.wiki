@@ -35,6 +35,6 @@ See also [Debugging actual data](Debugging-actual-data)
 * If you're a backend developer, go read mailpile/app.py, mailpile/command.py
   and mailpile/ui.py at the very least. Take note of the "session" and
   "config" objects that are floating about. They're very central.
-* If you're a frontend developer, familiarize yourself with the
+* If you're a frontend developer, read [[Front End Development Guide]], familiarize yourself with the
   [[Commands]] structure, the [[Search Result Json]] and the Jinja2
   templating engine. Then visit [[Themes]]

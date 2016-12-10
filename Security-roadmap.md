@@ -53,7 +53,7 @@ This is a very broad and complex subject, so please accept our apologies in adva
 ### Goal 2.1: Delivery
 
 * Mailpile should minimize the number of intermediate relays, as each one may delay, reject or lose e-mail.
-* When possible, direct peer-to-peer delivery will be prefered (bypassing the legacy Internet SMTP network entirely, e.g. using SMTorP, DIME (if applicable) or other emerging protocols).
+* When possible, direct peer-to-peer delivery will be preferred (bypassing the legacy Internet SMTP network entirely, e.g. using SMTP over Tor (SMTorP), DIME (if applicable) or other emerging protocols).
 * If direct delivery is impossible, traditional delivery using established SMTP relays shall be used.
 * Direct delivery from the mail client to a legacy SMTP server is not desirable, as this is known to trigger spam filters and may prevent reliable message delivery.
 * Mailpile should employ appropriate queue-and-retry strategies, and clearly inform the user if a message cannot be delivered in a timely fashion.
@@ -116,6 +116,8 @@ Mailpile's PGP key strategy is as follows:
 
 To elaborate on point 3, we consider it strategic (and critical to goal 2.3, Integrity) to make availability of encryption visible by signing. However, it would be counterproductive to encrypt mail when that is likely to inconvenience users to the point that they turn the security systems off. Of particular concern are the many users who read their mail both on a desktop/laptop and on a mobile phone - even if they have a PGP enabled mail client on one device, they may not have it on the other.  Mailpile will need to build up an internal historic profile of how a contact communicates, so it can make a reasonable guess as to when it is "safe" to automatically encrypt outgoing mail.
 
+Regarding 4: Attached keys (and signatures) are confusing to recipients that do not have an OpenPGP enabled e-mail client. We will use similar logic as we use for suggesting encryption to determine whether to attach a key or not. See [issue #1693](https://github.com/mailpile/Mailpile/issues/1693) for details.
+
 Regarding 5: Although TOFU is not impervious to all attacks, it has the benefit of being simple to implement, entirely decentralized (and thus capable of Internet-scale), and provides strong assurance that the person you are communicating with "today" is the same person as you communicated with "yesterday". We believe this is sufficient for many common use cases and is a very clear improvement over today's norm of unencrypted and easily forged mail. Secondary user interfaces will be provided for users that need stronger security assurances than can be provided by the TOFU model.
 
 Our strategy for handling key expiration and revocation is incomplete at this time. It is also very likely that interoperating with other projects, in particular LEAP, will offer alternate models for handling key trust and discovery. This needs to be explored in more detail.
@@ -144,6 +146,7 @@ Our strategy for handling key expiration and revocation is incomplete at this ti
 * Implement 1st draft of historic security profiling, to enable automatic opportunistic encryption
 * Fully integrate Tor for anonymized communication with key servers (and Gravatar, and others)
 * Finalize SMTorP specification
+* Improve encryption of data at rest, so it does not increase the odds of data loss
 * Improve compatibility of Mailpile's OpenPGP implementation with Google's end-to-end, Mailvelope and other active e-mail crypto projects
 * Implement internal API for content sanitzation
 * Implement delete-from-server in Mailpile's IMAP and POP3 clients

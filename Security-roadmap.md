@@ -148,6 +148,7 @@ Our strategy for handling key expiration and revocation is incomplete at this ti
 * Implement 1st draft of historic security profiling, to enable automatic opportunistic encryption
 * Fully integrate Tor for anonymized communication with key servers (and Gravatar, and others)
 * Improve encryption of data at rest, so it does not increase the odds of data loss
+* Implement HTML mail sanitization and sandboxing
 * Implement attachment suppression/warnings based on sender reputation
 * Implement delete-from-server in Mailpile's IMAP and POP3 clients
 
@@ -156,7 +157,6 @@ Our strategy for handling key expiration and revocation is incomplete at this ti
 * Implement secure deleting of mail
 * Implement native support for off-site backups (e.g. upload encrypted data to an IMAP server)
 * Implement internal API for content (attachment) sanitzation
-* Implement HTML mail sanitization and sandboxing
 * Finalize SMTorP specification, enable opportunistic use of SMTorP by default
 * Implement "secure UI mode" which disables insecure protocols
 * Implement remote access protocols, so Mailpile can be left running on secure hardware in a secure location

@@ -47,8 +47,8 @@ This is a very broad and complex subject, so please accept our apologies in adva
 * Implement a statistical (bayesian) spam filter to ensure that important messages aren't lost in a sea of junk.
    * The spam filter also serves the purpose of protecting the user from malware.
 * In order to limit the impact of malware, Mailpile will not display HTML mail until sanitization, sandboxing and anonymization mechanisms are in place.
-* Attachment types known to be risky should be marked as such in the user interface.
-* When possible, lossless data format transformation should be applied to incoming attachments, to disarm implentation exploits (e.g. convert PDF to Postscript and back again, or JPG/PNG -> TIFF -> JPG/PNG).
+* Attachment types known to be risky or from unknown sources should be marked as such in the user interface.
+* If possible without creating new attack surfaces, lossless data format transformation should be applied to incoming attachments, to disarm implentation exploits (e.g. convert PDF to Postscript and back again, or JPG/PNG -> TIFF -> JPG/PNG).
 
 ### Goal 2.1: Delivery
 
@@ -64,7 +64,7 @@ This is a very broad and complex subject, so please accept our apologies in adva
    * These standards are flawed in that they do not protect the message headers (including the subject, from and to lines), but they are the only reasonable standard available to us at the moment.
 * This end-to-end encryption should be augmented by using TLS and/or Tor for message delivery whenever possible, as that can provide at least partial protection for metadata (2.4) and information not protected by the standard OpenPGP encryption, and can compensate for situations where end-to-end encryption is infeasible. Industry best practices should be used in all cases, which means using strong ciphers supporting forward secrecy whenever possible.
 * When the details of the DIME (Dark Mail) protocol are made public, it should be evaluated as an alternate or complementary strategy, as it aims to also provide Privacy, Integrity and in some cases Metadata Privacy (2.4) as well.
-* Another project to integrate with is LEAP, for similar reasons.
+* Other projects to integrate with are LEAP or PEP, for similar reasons.
 
 ### Goal 2.4: Metadata Privacy
 
@@ -77,7 +77,7 @@ This is a very broad and complex subject, so please accept our apologies in adva
 
 ### Goals 2.2, 2.3, 2.4: User Interface concerns
 
-In general,  Mailpile needs to clearly indicated where messages come from and who they are being sent to, as well as any information that is available about the privacy and authenticity of the mail. A balance needs to be struck between making things clear to non-technical users (reducing cognitive load and complexity), and not obscuring or omitting critical information.
+In general, Mailpile needs to clearly indicated where messages come from and who they are being sent to, as well as any information that is available about the privacy and authenticity of the mail. A balance needs to be struck between making things clear to non-technical users (reducing cognitive load and complexity), and not obscuring or omitting critical information.
 
 Critical for Privacy, Integrity and Metadata Integrity is implementing a user interface which helps the user avoid making common mistakes. This includes things like detecting when previously encrypted content is being forwarded over an insecure channel, explaining what is going on when a signature fails to validate, as well as communicating the basic limitations of what is and what is not encrypted/signed.
 
@@ -120,6 +120,8 @@ Regarding 4: Attached keys (and signatures) are confusing to recipients that do 
 
 Regarding 5: Although TOFU is not impervious to all attacks, it has the benefit of being simple to implement, entirely decentralized (and thus capable of Internet-scale), and provides strong assurance that the person you are communicating with "today" is the same person as you communicated with "yesterday". We believe this is sufficient for many common use cases and is a very clear improvement over today's norm of unencrypted and easily forged mail. Secondary user interfaces will be provided for users that need stronger security assurances than can be provided by the TOFU model.
 
+Within Mailpile, the trigger to import and begin trusting a key will be triggered by the user's intent to send mail to someone. We do not want to blindly import all keys, as that opens up the keychain to automated denial-of-service and spam attacks. When a key is imported, historic data from previously received mail (signatures etc.) should be used to increase the odds that we import the correct key.
+
 Our strategy for handling key expiration and revocation is incomplete at this time. It is also very likely that interoperating with other projects, in particular LEAP, will offer alternate models for handling key trust and discovery. This needs to be explored in more detail.
 
 
@@ -145,19 +147,18 @@ Our strategy for handling key expiration and revocation is incomplete at this ti
 * Fully implement TOFU key validation and ad-hoc key distribution
 * Implement 1st draft of historic security profiling, to enable automatic opportunistic encryption
 * Fully integrate Tor for anonymized communication with key servers (and Gravatar, and others)
-* Finalize SMTorP specification
 * Improve encryption of data at rest, so it does not increase the odds of data loss
 * Improve compatibility of Mailpile's OpenPGP implementation with Google's end-to-end, Mailvelope and other active e-mail crypto projects
-* Implement internal API for content sanitzation
+* Implement attachment suppression/warnings based on sender reputation
 * Implement delete-from-server in Mailpile's IMAP and POP3 clients
 
 ### Post 1.0 security goals
 
 * Implement secure deleting of mail
 * Implement native support for off-site backups (e.g. upload encrypted data to an IMAP server)
-* Implement content (attachment) sanitizaton
+* Implement internal API for content (attachment) sanitzation
 * Implement HTML mail sanitization and sandboxing
-* Enable opportunistic use of SMTorP by default
+* Finalize SMTorP specification, enable opportunistic use of SMTorP by default
 * Implement "secure UI mode" which disables insecure protocols
 * Implement remote access protocols, so Mailpile can be left running on secure hardware in a secure location
 * Implement automated test suites which test and verify the key aspects of Mailpile's security systems, to prevent regressions
@@ -166,5 +167,6 @@ Our strategy for handling key expiration and revocation is incomplete at this ti
 
 * Implement DIME
 * Implement LEAP
+* Implement PEP
 * PGP Smartcard support ([#926](https://github.com/pagekite/Mailpile/issues/926))
 

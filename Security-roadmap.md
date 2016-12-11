@@ -93,7 +93,7 @@ The public-facing interfaces of Mailpile (if any) must also be secure against in
 
 This requires detecting and repairing on-disk corruption, as well as having secure backups of all data, including the public and private key material. Users need to be educated and assisted with this.
 
-For a more detailed discussion of data availability and backups, see [this blog post](https://www.mailpile.is/blog/2016-11-23_Protecting_Your_Local_Data.html). The "executive summary" is: we plan to use malleable encryption for local storage (so flipped bits do not destroy entire files) and leverage users' IMAP accounts for remote backups. Secret-sharing with trusted contacts will be considered for passphrase/password recovery.
+For a more detailed discussion of data availability and backups, see [this blog post](https://www.mailpile.is/blog/2016-11-23_Protecting_Your_Local_Data.html). The "executive summary" is: we would like to use malleable encryption and error correction codes for local storage (so flipped bits do not destroy entire files) and leverage users' existing IMAP accounts for automated remote backups. Secret-sharing with trusted contacts will be considered for passphrase/password recovery.
 
 ### Goals 3.x: Remote access
 

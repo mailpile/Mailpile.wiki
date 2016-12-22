@@ -15,10 +15,10 @@ Currently the plan is to keep comiting the ```default.css``` and various JS file
 
 To start doing front-end development on Mailpile you need to first install the existing dependencies, once you have Bower itself installed, do the following to:
 
-* Navigate to theme folder ```$ cd Mailpile/static/default/```
+* Navigate to theme folder ```$ cd Mailpile/shared-data/default-theme```
 * Install Bower dependencies ```$ bower install```
 
-This will have created the following folder ```Mailpile/static/default/bower_components``` which contains all the source front-end dependencies.
+This will have created the following folder ```Mailpile/shared-data/default-theme/bower_components``` which contains all the source front-end dependencies.
  
 * To add a new dependency type ```$ bower install new-package-name```
 * To search packages type ```$ bower search name-of-package```

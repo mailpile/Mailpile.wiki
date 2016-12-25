@@ -163,7 +163,7 @@ $HTTP["url"] =~ "^/email" {
   )
 }
 ``` 
-**But:** This has not been teste and need to be revised by another nice community member. ;)
+**But:** This has not been tested and need to be revised by another nice community member. ;)
 
 ### Using nodejs with express middleware and http-proxy module
 

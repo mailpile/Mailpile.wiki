@@ -69,7 +69,7 @@ For production or end-users, install everything that's listed in [requirements.t
 
 If all is well, you should now be able to run Mailpile.
 
-**Note:** If you have difficulty installing the LXML package, you can try installing a vendor supplied package instead, e.g. by running `sudo apt-get install python-lxml` or equivalent.
+**Note:** If you have difficulty installing the LXML package, you can try installing a vendor supplied package instead, e.g. by running `sudo apt-get install python-lxml`, or equivalent. (Some users will need to run `sudo apt-get install libxml2-dev libxslt1-dev` before lxml will compile.)
 
 ## 5. Start Running Mailpile
 

@@ -158,4 +158,4 @@ Using this dnf command might work for installing the dependencies:
 sudo dnf install gnupg openssl python-devel libxml2-devel libxslt-devel zlib-devel python-jinja2 python-lxml python-pgpdump
 ```
 
-Then follow the details in [step 3](#3-clone-the-source-repository)
+Then follow the details in [step 2](#2-clone-the-source-repository)

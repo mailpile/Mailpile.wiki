@@ -15,7 +15,7 @@ Python 2.7 or newer is standard on virtually all Linux systems now. On Debian, y
 
     sudo apt-get install git gnupg openssl python-virtualenv \
                          python-pip python-lxml python-dev libjpeg-dev \
-                         python-pgpdump libssl-dev
+                         python-pgpdump python-cryptography libssl-dev
 
 On Fedora, you could install the other packages by running:
 
@@ -140,14 +140,17 @@ If you don't want to use PIP, you need to install these dependencies:
  * python-jinja2
  * python-lxml
  * python-pgpdump
+ * python-cryptography
  * spambayes
+
+(note: see the file `requirements.txt` for a full list, the above may be out of date)
 
 **Debian**
 
 You could install these packages like this:
 
 ```
-sudo apt-get install python-dev libxml2-dev libxslt1-dev zlib1g-dev python-jinja2 python-lxml python-pgpdump spambayes
+sudo apt-get install python-dev libxml2-dev libxslt1-dev zlib1g-dev python-jinja2 python-lxml python-pgpdump python-cryptography spambayes
 ```
 
 **Fedora**

@@ -29,7 +29,7 @@ First make sure that you have the Ruby version of lessc installed:
 
 * Run `which lessc` to check if you have lessc installed.
   * If not, run `make debian-dev` (or arch-dev, or fedora-dev)
-  * If yes check `ls -al \`which lessc\``
+  * If yes check ```ls -al `which lessc` ```
     * If it points to a nodejs installation, run `sudo gem install therubyracer less`
 
 

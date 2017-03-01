@@ -22,3 +22,16 @@ This will have created the following folder ```Mailpile/shared-data/default-them
  
 * To add a new dependency type ```$ bower install new-package-name```
 * To search packages type ```$ bower search name-of-package```
+
+#### Compiling LESS
+
+First make sure that you have the Ruby version of lessc installed:
+
+* Run `which lessc` to check if you have lessc installed.
+  * If not, run `make debian-dev` (or arch-dev, or fedora-dev)
+  * If yes check `ls -al \`which lessc\``
+    * If it points to a nodejs installation, run `sudo gem install therubyracer less`
+
+
+To compile modifications in less files to css, run `make less` in the root folder. To compile changes automatically, run `make less-loop`. This will compile everything down in every 15 seconds.
+

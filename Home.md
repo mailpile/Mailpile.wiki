@@ -16,6 +16,7 @@
 
 ### Developing Mailpile
 
+* [[Getting started for developers]]
 * [[Data formats]]
 * [[Design documents]]
 * [[Themes]]

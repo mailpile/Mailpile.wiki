@@ -43,19 +43,23 @@ The `Makefile` includes a recipe for setting up a virtualenv for use with Mailpi
 
 This allows easy, sandboxed usage.
 
+
 ### Developing using docker ###
 
-You can build a docker image:
+To start a docker container for local development, run: 
 
-    $ docker build -t mailpile .
+    $ ./scripts/docker-dev/up
 
-and run it:
+You can access the mailpile cli for a running docker container via:
 
-    $ docker run -i -t -p 33411:33411 mailpile
+    $ ./scripts/docker-dev/shell
 
-or enter the container's bash prompt directly:
+Stop the container again with:
 
-    $ docker run -i -t mailpile bash
+    $ ./scripts/docker-dev/down
+
+Config and mail data is persisted on the docker host.
+
 
 ### Installing on Raspberry Pi ###
 

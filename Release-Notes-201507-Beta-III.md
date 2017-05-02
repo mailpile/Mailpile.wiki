@@ -17,8 +17,13 @@ Thanks!
 Pre-built packages:
 
 * Live demo: <https://www.mailpile.is/demos/>
-* Windows: [HTTPS download](https://www.mailpile.is/files/releases/Mailpile-Installer-Beta-III.exe)
-* Mac OS X: [HTTPS download](https://www.mailpile.is/files/releases/Mailpile-Installer-Beta-III.dmg)
+* Windows: Currently unavailable
+* Mac OS X: Currently unavailable
+
+[//]: # "Changed links above for Windows and Mac Os X downloads, which are unavailable"
+[//]: # "Old links are below, so this can be easily changed back if needed"
+[//]: # "* Windows: [HTTPS download](https://www.mailpile.is/files/releases/Mailpile-Installer-Beta-III.exe)"
+[//]: # "* Mac OS X: [HTTPS download](https://www.mailpile.is/files/releases/Mailpile-Installer-Beta-III.dmg)"
 
 [The source code](https://github.com/pagekite/Mailpile):
 

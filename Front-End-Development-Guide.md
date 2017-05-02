@@ -1,6 +1,6 @@
 ![Technical documentation](https://github.com/pagekite/Mailpile/wiki/images/page-technical.png)
 
-### Front-end Dependencies & Bower
+### Front-End Dependencies & Bower
 
 The decision was made to migrate front-end dependencies (JS, CSS, and LESS) to use the [Bower](http://bower.io) package manager. It is a tool that is quite popular with front-end developers. My reasoning is:
 

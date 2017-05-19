@@ -212,6 +212,6 @@ If you feel confident reading debugging messages, you can also try running the f
 
 If you decide you just want to say "screw it" and start from scratch with the most recent codebase of Mailpile, you can delete EVERYTHING pertaining to your install by deleting the following directory pertaining to your operating system:
 
-- On Linux the `~/.local/shared/Mailpile/`
+- On Linux the `~/.local/share/Mailpile/`
 - On OS X the `~/Libary/Application Support/Mailpile/`
 - On all operating systems check for `~/.mailpile`

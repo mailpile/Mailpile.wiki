@@ -14,7 +14,7 @@ This is currently a catch all page for people who run into issues with new or ex
 *If you're comfortable on the command line (CLI), make sure you have [debugging enabled](https://github.com/mailpile/Mailpile/wiki/Development-guide#turning-on-debugging) as it will greatly increase figuring how what isn't working*
 
 
-## Search Index
+## Search Index and History
 
 ### I broke my search index, how to fix it ?
 
@@ -26,6 +26,16 @@ If you use development version and follow updates, it's possible your search ind
 4. in mailpile shell, do a `rescan all` and be patient :).
 
 This operation is harmless (does not destroy tag information or anything else), but it may take a while!
+
+### I broke my search history, how to fix it ?
+
+
+Your search history may get damaged at some point (e.g: data corruption), the symptom is an error at login, like `ValueError: insecure string pickle`. To flush your search history.
+
+1. exit Mailpile
+2. remove `~/.local/share/Mailpile/search-history.dat` file
+3. start mailpile and login
+4. in mailpile shell, do an empty search: `search` 
 
 ---
 

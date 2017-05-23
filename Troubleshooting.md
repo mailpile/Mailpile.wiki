@@ -2,7 +2,7 @@
 
 This is currently a catch all page for people who run into issues with new or existing installs of Mailpile that get broken due to upgrading and such! Feel free to submit situations you encounter and how you manage to resolve the issue.
 
-- [Search Index](#search-index)
+- [Search Index and history](#search-index-and-history)
 - [Mailboxes and Mail Sources](#mailboxes-and-mail-sources) 
 - [Checking & Fixing Mailboxes](#checking--fixing-mailboxes)
 - [Backing up (and restoring) downloaded mail](#backing-up-and-restoring-downloaded-mail)

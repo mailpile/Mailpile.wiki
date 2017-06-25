@@ -20,8 +20,8 @@ This is currently a catch all page for people who run into issues with new or ex
 
 If you use development version and follow updates, it's possible your search index get damaged at some point (e.g: format change), the symptom is only recent messages are searchable. To rebuild your whole search index:
 
-1. remove `~/.mailpile/kw-journal.dat` file (if any)
-2. remove `~/.mailpile/search/` directory
+1. remove `~/.local/share/Mailpile/default/kw-journal.dat` file (if any)
+2. remove `~~/.local/share/Mailpile/default/search/` directory
 3. in mailpile shell, do an empty search: `search` 
 4. in mailpile shell, do a `rescan all` and be patient :).
 

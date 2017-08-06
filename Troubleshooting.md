@@ -33,7 +33,7 @@ This operation is harmless (does not destroy tag information or anything else), 
 Your search history may get damaged at some point (e.g: data corruption), the symptom is an error at login, like `ValueError: insecure string pickle`. To flush your search history.
 
 1. exit Mailpile
-2. remove `~/.local/share/Mailpile/search-history.dat` file
+2. remove `~/.local/share/Mailpile/default/search-history.dat` file
 3. start mailpile and login
 4. in mailpile shell, do an empty search: `search` 
 

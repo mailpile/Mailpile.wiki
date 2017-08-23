@@ -87,8 +87,10 @@ Some examples:
 ### Checking & Fixing Mailboxes
 
 There is a tool which exists that checks and attempts to fix issues with given mailboxes such as duplicates and such. To use this functionality run the following command whereby `001a` is the mailbox id:
-
-`mailpile> hacks/chkmbx -clean 001a`
+```
+mailpile> plugins/load hacks
+mailpile> hacks/chkmbx -clean 001a
+```
 
 ---
 

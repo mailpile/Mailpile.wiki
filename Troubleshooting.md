@@ -13,6 +13,7 @@ This is currently a catch all page for people who run into issues with new or ex
 
 *If you're comfortable on the command line (CLI), make sure you have [debugging enabled](https://github.com/mailpile/Mailpile/wiki/Development-guide#turning-on-debugging) as it will greatly increase figuring how what isn't working*
 
+*Any filesystem operation on mailpile data files (those lying in your `~/.local/share/mailpile`) **should not be done on a running mailpile***.
 
 ## Search Index and History
 
@@ -20,10 +21,12 @@ This is currently a catch all page for people who run into issues with new or ex
 
 If you use development version and follow updates, it's possible your search index get damaged at some point (e.g: format change), the symptom is only recent messages are searchable. To rebuild your whole search index:
 
-1. remove `~/.local/share/Mailpile/default/kw-journal.dat` file (if any)
-2. remove `~/.local/share/Mailpile/default/search/` directory
-3. in mailpile shell, do an empty search: `search` 
-4. in mailpile shell, do a `rescan all` and be patient :).
+1. Ensure mailpile is shut down
+2. remove `~/.local/share/Mailpile/default/kw-journal.dat` file (if any)
+3. remove `~/.local/share/Mailpile/default/search/` directory
+4. start mailpile and login
+5. in mailpile shell, do an empty search: `search` 
+6. in mailpile shell, do a `rescan all` and be patient :).
 
 This operation is harmless (does not destroy tag information or anything else), but it may take a while!
 
@@ -32,7 +35,7 @@ This operation is harmless (does not destroy tag information or anything else), 
 
 Your search history may get damaged at some point (e.g: data corruption), the symptom is an error at login, like `ValueError: insecure string pickle`. To flush your search history.
 
-1. exit Mailpile
+1. Ensure mailpile is shut down
 2. remove `~/.local/share/Mailpile/default/search-history.dat` file
 3. start mailpile and login
 4. in mailpile shell, do an empty search: `search` 

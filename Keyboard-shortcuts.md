@@ -2,4 +2,4 @@
 
 Mailpile has built in keyboard shortcuts. We use keychains, so sometimes multi-key combos will get you results you're looking for.
 
-To get help about the available keyboard shortcuts, press <kbd>?</kbd> from the Mailpile web interface.
+To get help about the available keyboard shortcuts, press <kbd>?</kbd> on your keyboard from the Mailpile web interface.

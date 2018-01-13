@@ -142,6 +142,7 @@ If you don't want to use PIP, you need to install these dependencies:
  * python-pgpdump
  * python-cryptography
  * spambayes
+ * python-fasteners
 
 (note: see the file `requirements.txt` for a full list, the above may be out of date)
 
@@ -150,7 +151,7 @@ If you don't want to use PIP, you need to install these dependencies:
 You could install these packages like this:
 
 ```
-sudo apt-get install python-dev libxml2-dev libxslt1-dev zlib1g-dev python-jinja2 python-lxml python-pgpdump python-cryptography spambayes
+sudo apt-get install python-dev libxml2-dev libxslt1-dev zlib1g-dev python-jinja2 python-lxml python-pgpdump python-cryptography spambayes python-fasteners
 ```
 
 **Fedora**
@@ -158,7 +159,7 @@ sudo apt-get install python-dev libxml2-dev libxslt1-dev zlib1g-dev python-jinja
 Using this dnf command might work for installing the dependencies:
 
 ```
-sudo dnf install gnupg openssl python-devel libxml2-devel libxslt-devel zlib-devel python-jinja2 python-lxml python-pgpdump
+sudo dnf install gnupg openssl python-devel libxml2-devel libxslt-devel zlib-devel python-jinja2 python-lxml python-pgpdump python-fasteners
 ```
 
 Then follow the details in [step 2](#2-clone-the-source-repository)

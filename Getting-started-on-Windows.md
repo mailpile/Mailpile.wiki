@@ -39,11 +39,15 @@ create a virtual environment directory
 
 activate the virtual Python environment
 
+cmd.exe:
     "mp-virtualenv\Scripts\activate"
+
+powershell:
+    .\mp-virtualenv\Scripts\activate.ps1
 
 What is virtualenv?
 
-Virtualenv is a tool which allows you to install the Mailpile's Python dependencies locally, without having to modify your operating system's global Python. This keeps things contained and makes it easier to un-install everything all at once. The downside, is you need to activate the virtual environment before you continue setting up Mailpile and always before you run Mailpile. That is what the source command does.
+Virtualenv is a tool which allows you to install the Mailpile's Python dependencies locally, without having to modify your operating system's global Python. This keeps things contained and makes it easier to un-install everything all at once. The downside, is you need to activate the virtual environment before you continue setting up Mailpile and always before you run Mailpile. That is what the `activate` command does.
 
 # 4. Install the dependencies
 
@@ -65,13 +69,6 @@ If all is well, you should now be able to run Mailpile.
 
 # 5. Start Running Mailpile
 
-You can now run Mailpile directly using the command:
+You can now run Mailpile directly using the following command to launch a new console -- without `start`, Mailpile would share stdio with the shell and would fight for input:
 
-    mp
-
-
-
-There is a windows-equivalent to "mp" in the root directory. This should
-match the behavior of the existing "mp" assuming the user installed python
-2.7 in the default installation location.
-
+    start .\mp.cmd

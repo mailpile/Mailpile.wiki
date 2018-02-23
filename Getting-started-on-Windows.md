@@ -34,7 +34,8 @@ move into the newly created source repo
 
 create a virtual environment directory
 
-    virtualenv -p "C:\Python27\python.exe" --system-site-packages mp-virtualenv
+    python -m pip install virtualenv
+    python -m virtualenv -p "C:\Python27\python.exe" --system-site-packages mp-virtualenv
 
 activate the virtual Python environment
 

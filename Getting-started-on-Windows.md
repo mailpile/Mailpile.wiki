@@ -37,11 +37,9 @@ create a virtual environment directory
 
 activate the virtual Python environment
 
-cmd.exe:
-    "mp-virtualenv\Scripts\activate"
+cmd.exe: `"mp-virtualenv\Scripts\activate"`
 
-powershell:
-    .\mp-virtualenv\Scripts\activate.ps1
+powershell: `.\mp-virtualenv\Scripts\activate.ps1`
 
 What is virtualenv?
 

@@ -1,7 +1,5 @@
 ![Guide](https://github.com/pagekite/Mailpile/wiki/images/page-guide.png)
 
-Please download the Windows installer from [our website](https://www.mailpile.is/download/). 
-
 **This documentation needs expanding.**
 
 # Tips for developers using Windows

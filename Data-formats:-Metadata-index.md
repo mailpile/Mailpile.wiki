@@ -38,7 +38,8 @@ Some fields may contain a list of items delimited by commas = 2Ch.
 1. Cc field as a list of Base36 contact index entry IDs.
 1. Size. Base36 - variable length. Message size in units of 1024 octets.
 1. Subject field as it appears in the message.
-1. Snippet of the message body. Sometimes '(missing message)'.
+1. Snippet of the message body. Sometimes '(missing message)'.   
+    See search.MailIndex.add_new_ghost()   
 1. Tags. List of Base36 (lower case) tag codes.
     e.g. code xxx refers to mailpile.cfg section config/tags/xxx.   
     Contains {G} when Snippet contains '(missing message)'. 

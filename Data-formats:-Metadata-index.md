@@ -9,10 +9,10 @@ The metadata index is stored in file mailpile.idx. The file is normally encrypte
 
 The file contains a **contact index** section, followed by a **message index** section.
 
-Each section consists of lines terminated by <LF> = 0Ah.   
+Each section consists of lines terminated by '<LF>' = 0Ah.   
 Contact index lines start with '@'.
 
-Each line consists of fields delimited by tabs <HT> = 09h.
+Each line consists of fields delimited by tabs '<HT>' = 09h.
 
 Some fields may contain a list of items delimited by commas = 2Ch.
 

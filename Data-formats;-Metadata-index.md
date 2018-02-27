@@ -50,7 +50,7 @@ Some fields may contain a list of items delimited by commas = 2Ch.
 Base64 - As used in the Message ID Hash, underscore = 5Fh represents 63h.
     (Differs from RFC2045 and RFC4880.)   
 Base36 - Digits (in order) "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"   
-Base36 (lower case) - Digits n order) "0123456789abcdefghijklmnopqrstuvwxyz"   
+Base36 (lower case) - Digits (in order) "0123456789abcdefghijklmnopqrstuvwxyz"   
 
 
 

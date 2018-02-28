@@ -15,6 +15,32 @@ where ["log"] is a list of types of debug messages you want to see printed out. 
 
 * log
 * http
+* gnupg
+* cryptostate
+* sources
+* keywords
+* vcard
+* pop3
+* imap
+* imaplib
+* sendmail
+* rescan
+* autotag
+* compose
+* oauth
+* jinja
+* timing
+
+
+
+
+* httpdata
+* connbroker
+
+
+
+
+
 
 ## Testing
 

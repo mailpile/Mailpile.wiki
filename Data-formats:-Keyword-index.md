@@ -2,7 +2,7 @@ This page is based on reading code from commit 8511284 dated 2018-02-23 and file
 
 #### Structure
 
-The keyword index is structured as a "posting list". A posting list is a mapping of keywords to message IDs. The main index is stored in the subdirectory `search`. An additional file `kw-journal.dat` is used to store the "global posting list" which contains only recent additions to the index.
+The keyword index is structured as a "posting list". A posting list is a mapping of keywords to messages that contain them. The main index is stored in the subdirectory `search`. An additional file `kw-journal.dat` is used to store the "global posting list" which contains only recent additions to the index.
 
 Subdirectory `search` in turn has subdirectories with one character names from the set {'_', '+', '0'..'9', 'a'..'z'}. Each subdirectory contains zero or more files. The file names are strings of one or more (typically two) characters from the same set. Each file name starts with the name of the subdirectory that contains it. File sizes are typically < 100 kB. (See configuration parameter sys.postinglist_kb.)
 

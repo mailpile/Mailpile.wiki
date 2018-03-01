@@ -2,7 +2,9 @@ This page is based on reading code from commit 8511284 dated 2018-02-23 and file
 
 #### Structure
 
-The keyword index is stored in the subdirectory `search`, which in turn has subdirectories with one character names from the set {'_', '+', '0'..'9', 'a'..'z'}. Each subdirectory contains zero or more files. The file names are strings of one or more (typically two) characters from the same set. Each file name starts with the name of the subdirectory that contains it. File sizes are typically < 100 kB. (See configuration parameter sys.postinglist_kb.) 
+The keyword index is structured as a "posting list". A posting list is a mapping of keywords to message IDs. The main index is stored in the subdirectory `search`. An additional file `kw-journal.dat` is used to store the "global posting list" which contains only recent additions to the index.
+
+Subdirectory `search` in turn has subdirectories with one character names from the set {'_', '+', '0'..'9', 'a'..'z'}. Each subdirectory contains zero or more files. The file names are strings of one or more (typically two) characters from the same set. Each file name starts with the name of the subdirectory that contains it. File sizes are typically < 100 kB. (See configuration parameter sys.postinglist_kb.)
 
 Examples:   
     `~/.local/share/Mailpile/default/search/m/m`   
@@ -14,11 +16,15 @@ Each file consists of lines terminated by `<LF>` = 0Ah. Each line consists of tw
 
 The fields are:
 1. Keyword hash. String of 24 characters from the set {'_', '+', '0'..'9', 'a'..'z'}.   
-    The keyword hash starts with the file name of the containing file.   
+    The keyword hash starts with the file name of the keyword index file that contains it (except in the case of `kw-journal.dat`).   
     The lines in a file are _not_ sorted.  
     The specified character set is safe for case-insensitive file names used e.g. in Windows.     
 1. Message index entry ID. Base36 - variable length - no leading zeros.   
     Refers to a message index entry in the [Metadata Index](https://github.com/mailpile/Mailpile/wiki/Data-formats:-Metadata-index)   
 1. (and subsequent fields, if any) Same format as field 2.   
-The fields after field 1 comprise a list of all emails that contain the keyword.
+The fields after field 1 comprise a list of all emails that contain the keyword. These are _not_ sorted.
+
+#### Security
+
+To improve speed, the keyword index is unencrypted by default. Only the hashes of keywords appear in the index, providing a degree of security even without encryption. Dictionary attacks are hindered by appending a (secret) fixed string to each keyword before hashing. Even with this precaution, relations and patterns of emails could conceivably be determined by analysis of the message IDs that contain the same keyword. If it is desired to prevent even this type of attack, the keyword index can optionally be encrypted. 
 

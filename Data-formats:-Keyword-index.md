@@ -17,7 +17,7 @@ Each file consists of lines terminated by `<LF>` = 0Ah. Each line consists of tw
 The fields are:
 1. Keyword hash. String of 24 characters from the set {'_', '+', '0'..'9', 'a'..'z'}.   
     The keyword hash starts with the file name of the keyword index file that contains it (except in the case of `kw-journal.dat`).   
-    The lines in a file are _not_ sorted.  
+    The lines in a file are _not_ sorted, and more than one line may have the same keyword hash.  
     The specified character set is safe for case-insensitive file names used e.g. in Windows.     
 1. Message index entry ID. Base36 - variable length - no leading zeros.   
     Refers to a message index entry in the [Metadata Index](https://github.com/mailpile/Mailpile/wiki/Data-formats:-Metadata-index)   
@@ -26,5 +26,5 @@ The fields after field 1 comprise a list of all emails that contain the keyword.
 
 #### Security
 
-To improve speed, the keyword index is unencrypted by default. Only the hashes of keywords appear in the index, providing a degree of security even without encryption. Dictionary attacks are hindered by appending a (secret) fixed string to each keyword before hashing. Even with this precaution, relations and patterns of emails could conceivably be determined by analysis of the message IDs that contain the same keyword. If it is desired to prevent even this type of attack, the keyword index can optionally be encrypted. 
+To improve speed, the keyword index is unencrypted by default. Only the hashes of keywords appear in the index, providing a degree of security even without encryption. By default, dictionary attacks are hindered by appending a (secret) fixed string to each keyword before hashing. Even with this precaution, relations and patterns of emails could conceivably be determined by analysis of the message IDs that contain the same keyword. If it is desired to prevent even this type of attack, the keyword index can optionally be encrypted. (See configuration parameters prefs.encrypt_index, prefs.obfuscate_index.) 
 

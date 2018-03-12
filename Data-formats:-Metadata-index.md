@@ -73,7 +73,7 @@ The contact index is stored in two attributes of `mailpile.search.MailIndex`.
 ` u'brmdamon@hushmail.com': 12,`   
 ` u'smari@mailpile.is': 31, }`
 
-Attributes EMAILS and EMAIL_IDS are loaded at startup by mailpile.search.load.process_lines() 
+Attributes EMAILS and EMAIL_IDS are loaded at startup by `mailpile.search.load.process_lines()` 
 
 #### Internal format - message index
 
@@ -89,11 +89,11 @@ The message index is stored in several attributes of `mailpile.search.MailIndex`
 
 `TAGS` is a dictionary in which the keys are tag IDs and the values are sets of Message Index Entry IDs
 
-At startup, the above index attributes are loaded by mailpile.search.MailIndex.set_msg_at_idx_pos() called by ... .load() called by ... .process_lines().
+At startup, the above index attributes are loaded by `mailpile.search.MailIndex.set_msg_at_idx_pos()` called by `... .load()` called by `... .process_lines()`.
 
-`MODIFIED` ...
+`MODIFIED` is a set of Message Index Entry IDs.
 
-`CACHE` ... 
+`CACHE` is a dictionary 
 
 
 #### Notes

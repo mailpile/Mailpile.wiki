@@ -79,7 +79,7 @@ Attributes EMAILS and EMAIL_IDS are loaded at startup by `mailpile.search.load.p
 
 The message index is stored in several attributes of `mailpile.search.MailIndex`.   
 
-`INDEX` and `INDEX_THR` are lists in which the items correspond structurally to the lines in the message index part of the external format. The position in the list is the message index entry ID. Each `INDEX` list item contains all the fields present in one line of the external format, while each `INDEX_THR` item is the conversation ID (the first field only when the ID has more than one field).
+`INDEX` and `INDEX_THR` are lists in which the items correspond structurally to the lines in the message index part of the external format. The position in the list is the message index entry ID. Each `INDEX` list item contains all the fields present in one line of the external format (except the first), while each `INDEX_THR` item is the conversation ID (the first field only when the ID has more than one field).
 
 `INDEX_SORT` is a dictionary in which each key is a sort order (e.g. 'freshness' or 'date') and each value is a list. In each list, the index is the Message Index Entry ID; the item is a number which defines the sort priority of that message according to the sort order.
 
@@ -93,8 +93,7 @@ At startup, the above index attributes are loaded by `mailpile.search.MailIndex.
 
 `MODIFIED` is a set of Message Index Entry IDs.
 
-`CACHE` is a dictionary 
-
+`CACHE` is a dictionary in which the keys are Message Index Entry IDs and the values are structurally the same as items in `INDEX`.
 
 #### Notes
 

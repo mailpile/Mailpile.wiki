@@ -27,7 +27,7 @@ Some fields may contain a list of items delimited by commas = 2Ch.
 
 #### Fields - message index lines
 1. Message index entry ID. Base36 - variable length - no leading zeros.
-1. Message location. List (but usually just one) of hex - 14 digits   
+1. Message location pointer. List (but usually just one) of hex - 14 digits   
     May be blank e.g. when snippet contains '(missing message)'.   
     Digits 0-4: Mailbox.   
         Refers to subdirectory paths listed in mailpile.cfg, section config/sys/mailbox.   
@@ -47,7 +47,8 @@ Some fields may contain a list of items delimited by commas = 2Ch.
     e.g. ID xxx refers to mailpile.cfg section config/tags/xxx.   
     Contains {G} when Snippet contains '(missing message)'. 
 1. Replies. List of Base36 message index entry IDs.
-1. Conversation ID. Base36, or two Base36 separated by slash / = 2Fh.
+1. Conversation ID. Base36, or two Base36 separated by slash / = 2Fh.   
+Constants (MSG_MID, MSG_PTRS, MSG_ID, MSG_DATE, ... ) that identify these fields are defined in mailpile.index.msginfo.MessageInfoConstants.
 
 #### Internal format - contact index
 
@@ -72,23 +73,28 @@ The contact index is stored in two attributes of `mailpile.search.MailIndex`.
 ` u'brmdamon@hushmail.com': 12,`   
 ` u'smari@mailpile.is': 31, }`
 
-### Internal format - message index
+Attributes EMAILS and EMAIL_IDS are loaded at startup by mailpile.search.load.process_lines() 
 
-The contact index is stored in several attributes of `mailpile.search.MailIndex`.   
+#### Internal format - message index
+
+The message index is stored in several attributes of `mailpile.search.MailIndex`.   
 
 `INDEX` and `INDEX_THR` are lists in which the items correspond structurally to the lines in the message index part of the external format. The position in the list is the message index entry ID. Each `INDEX` list item contains all the fields present in one line of the external format, while each `INDEX_THR` item is the conversation ID (the first field only when the ID has more than one field).
+
+`INDEX_SORT` is a dictionary in which each key is a sort order (e.g. 'freshness' or 'date') and each value is a list. In each list, the index is the Message Index Entry ID; the item is a number which defines the sort priority of that message according to the sort order.
 
 `MSGIDS` is a dictionary which maps the MessageID Hash of each message to its Messsage Index Entry ID.
 
 `PTRS` is a dictionary which maps the Message location(s) for a message to the Message Index Entry ID.
 
+`TAGS` is a dictionary in which the keys are tag IDs and the values are sets of Message Index Entry IDs
+
+At startup, the above index attributes are loaded by mailpile.search.MailIndex.set_msg_at_idx_pos() called by ... .load() called by ... .process_lines().
+
 `MODIFIED` ...
 
 `CACHE` ... 
 
-`INDEX_SORT` is a dictionary in which the keys are sort orders (e.g. 'freshness' or 'date') and the items are ...
-
-`TAGS` is a dictionary in which the keys are tag IDs and the values are sets of Message Index Entry IDs
 
 #### Notes
 

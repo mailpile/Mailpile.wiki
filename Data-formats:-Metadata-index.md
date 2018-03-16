@@ -2,7 +2,7 @@ This page is based on reading code from commit 8511284 dated 2018-02-23 and file
 
 #### Structure
 
-The metadata index contains a **contact index** section and a **message index** section. The contact index lists email addresses and associates a unique integer contact index entry ID to each one. The message index lists messages. To each message it associates a unique integer message index entry ID, a pointer to the message location in external storage, and metadata from that message. The metadata for a message can include cross-references to other message index entry IDs and to contact index entry IDs.   
+The metadata index contains a **contact index** section and a **message index** section. The contact index lists email addresses and associates a unique integer Contact Index ID to each one. The message index lists messages. To each message it associates a unique integer Message Index ID, a pointer to the message location in external storage, and metadata from that message. The metadata for a message can include cross-references to other Message Index IDs and to Contact Index IDs.   
 
 #### External format   
  
@@ -21,12 +21,12 @@ Some fields may contain a list of items delimited by commas = 2Ch.
 
 #### Fields - contact index lines   
 
-1. Contact index entry ID. Base36 - variable length - no leading zeros.
+1. Contact Index ID. Base36 - variable length - no leading zeros.
 1. Email address in a safe format with the display name at the end, for example:   
     `brmdamon%40hushmail.com%20%28Jack%20Dodds%29`
 
 #### Fields - message index lines
-1. Message index entry ID. Base36 - variable length - no leading zeros.
+1. Message Index ID. Base36 - variable length - no leading zeros.
 1. Message location pointer. List (but usually just one) of hex - 14 digits   
     May be blank e.g. when snippet contains '(missing message)'.   
     Digits 0-4: Mailbox.   
@@ -37,8 +37,8 @@ Some fields may contain a list of items delimited by commas = 2Ch.
     See base.BaseIndex._encode_msg_id().
 1. Date/time. Base36 - 6 digits. UTC s since epoch.
 1. From field as it appears in the message.
-1. To field as a list of Base36 contact index entry IDs. 
-1. Cc field as a list of Base36 contact index entry IDs.
+1. To field as a list of Base36 Contact Index IDs. 
+1. Cc field as a list of Base36 Contact Index IDs.
 1. Size. Base36 - variable length. Message size in units of 1024 octets.
 1. Subject field as it appears in the message.
 1. Snippet of the message body. Sometimes '(missing message)'.   
@@ -46,15 +46,19 @@ Some fields may contain a list of items delimited by commas = 2Ch.
 1. Tags. List of Base36 (lower case) tag IDs.
     e.g. ID xxx refers to mailpile.cfg section config/tags/xxx.   
     Contains {G} when Snippet contains '(missing message)'. 
-1. Replies. List of Base36 message index entry IDs.
+1. Replies. List of Base36 Message Index IDs.
 1. Conversation ID. Base36, or two Base36 separated by slash / = 2Fh.   
 Constants (MSG_MID, MSG_PTRS, MSG_ID, MSG_DATE, ... ) that identify these fields are defined in mailpile.index.msginfo.MessageInfoConstants.
+
+The message index is written from internal storage to mailpile.idx by `mailpile.search.MailIndex.save()`.
+
+Updates can be appended to an existing `mailpile.idx` by `mailpile.search.MailIndex.save_changes()`. When an updated mailpile.idx is later read into internal storage, only the last entry for any Contact Index ID or Message Index ID is retained.
 
 #### Internal format - contact index
 
 The contact index is stored in two attributes of `mailpile.search.MailIndex`.   
 
-`EMAILS` is a list in which the items correspond structurally to the lines in the contact index part of the external format, without the safe encoding. Example (`print EMAILS`). The position in the list is the contact index entry ID.
+`EMAILS` is a list in which the items correspond structurally to the lines in the contact index part of the external format, without the safe encoding. Example (`print EMAILS`). The position in the list is the Contact Index ID.
  
 `[u'bre@klaki.net (Bjarni Runar Einarsson)',`   
 ` u'brmdamon@hushmail.com (Jack Dodds)', ... ,`      
@@ -64,7 +68,7 @@ The contact index is stored in two attributes of `mailpile.search.MailIndex`.
 ` u'no-reply@accounts.google.com (Google)',`   
 `... ]`   
 
-`EMAIL_IDS` is a dictionary which maps each bare email addresses (no display name) to its contact index entry ID.
+`EMAIL_IDS` is a dictionary which maps each bare email address (no display name) to its Contact Index ID.
 
 `{u'no-reply@accounts.google.com': 36,`   
 ` u'brmdamon@fastmail.fm': 32,`   
@@ -73,27 +77,33 @@ The contact index is stored in two attributes of `mailpile.search.MailIndex`.
 ` u'brmdamon@hushmail.com': 12,`   
 ` u'smari@mailpile.is': 31, }`
 
-Attributes EMAILS and EMAIL_IDS are loaded at startup by `mailpile.search.load.process_lines()` 
+Attributes EMAILS and EMAIL_IDS are loaded at startup by `mailpile.search.load.process_lines()`.
+
+The contact index is written to external storage by `mailpile.search.MailIndex.save()`. Updates are appended to an existing `mailpile.idx` by `mailpile.search.MailIndex.save_changes()`.
 
 #### Internal format - message index
 
 The message index is stored in several attributes of `mailpile.search.MailIndex`.   
 
-`INDEX` and `INDEX_THR` are lists in which the items correspond structurally to the lines in the message index part of the external format. The position in the list is the message index entry ID. Each `INDEX` list item is a unicode object corresponding to one line of the external format, including the tab delimiters. Each `INDEX_THR` item is the conversation ID (the first field only when the ID has more than one field).
+`INDEX` and `INDEX_THR` are lists in which the items correspond structurally to the lines in the message index part of the external format. The position in the list is the Message Index ID. Each `INDEX` list item is a unicode object corresponding to one line of the external format, including the tab delimiters. Each `INDEX_THR` item is the conversation ID (the first field only when the ID has more than one field).
 
-`INDEX_SORT` is a dictionary in which each key is a sort order (e.g. 'freshness' or 'date') and each value is a list. In each list, the index is the Message Index Entry ID; the item is a number which defines the sort priority of that message according to the sort order.
+`INDEX_SORT` is a dictionary in which each key is a sort order (e.g. 'freshness' or 'date') and each value is a list. In each list, the index is the Message Index ID; the item is a number which defines the sort priority of that message according to the sort order.
 
 `MSGIDS` is a dictionary which maps the MessageID Hash of each message to its Messsage Index Entry ID.
 
-`PTRS` is a dictionary which maps the Message location(s) for a message to the Message Index Entry ID.
+`PTRS` is a dictionary which maps the Message location(s) for a message to the Message Index ID.
 
-`TAGS` is a dictionary in which the keys are tag IDs and the values are sets of Message Index Entry IDs
+`TAGS` is a dictionary in which the keys are tag IDs and the values are sets of Message Index IDs
 
 At startup, the above index attributes are loaded by `mailpile.search.MailIndex.set_msg_at_idx_pos()` called by `... .load()` called by `... .process_lines()`.
 
-`MODIFIED` is a set of Message Index Entry IDs.
+`EMAILS_SAVED` is the largest Contact Index ID in the externally stored index.
 
-`CACHE` is a dictionary in which the keys are Message Index Entry IDs and the values are structurally the same as items in `INDEX`.
+`MODIFIED` is a set of Message Index IDs of message index entries that have been modified but not written to external storage.
+
+`CACHE` is a dictionary in which the keys are Message Index IDs and the values are structurally the same as items in `INDEX`.
+
+The message index is written to external storage by `mailpile.search.MailIndex.save()`. Updates are appended to an existing `mailpile.idx` by `mailpile.search.MailIndex.save_changes()`.
 
 #### Notes
 
@@ -101,8 +111,3 @@ Base64 - As used in the MessageID Hash, underscore = 5Fh represents 63h.
     (Differs from RFC2045 and RFC4880.)   
 Base36 - Digits (in order) "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"   
 Base36 (lower case) - Digits (in order) "0123456789abcdefghijklmnopqrstuvwxyz"   
-
-
-
-
-

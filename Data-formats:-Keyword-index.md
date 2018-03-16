@@ -6,7 +6,7 @@ The keyword index is structured as a "posting list". A posting list is a mapping
 
 Each keyword is represented by a keyword hash, a string of 24 characters from the set(['_', '+', '0'..'9', 'a'..'z']).
 
-Each message is represented by a Metadata Index ID from the [Metadata Index](https://github.com/mailpile/Mailpile/wiki/Data-formats:-Metadata-index). It is Base36 - variable length - no leading zeros.
+Each message is represented by a Message Index ID from the [Metadata Index](https://github.com/mailpile/Mailpile/wiki/Data-formats:-Metadata-index). It is Base36 - variable length - no leading zeros.
 
 #### External format
 
@@ -26,13 +26,13 @@ The fields are:
 1. Keyword hash. All the keyword hash values in a file start with the file name of the keyword index file that contains it (except in the case of `kw-journal.dat`).   
     The lines in a file are _not_ sorted, and more than one line may have the same keyword hash.  
     The specified character set is safe for case-insensitive file names used e.g. in Windows.     
-1. Metadata Index ID. Base36 - variable length - no leading zeros.
+1. Message Index ID. Base36 - variable length - no leading zeros.
 1. (and subsequent fields, if any) Same format as field 2.   
 The fields after field 1 comprise a list of emails that contain the keyword. These are _not_ sorted.
 
 #### Internal format
 
-The global posting list is stored internally in `mailpile.postinglist.GLOBAL_GPL` as a dictionary. Dictionary keys are keyword hashes, values are sets of Metadata Index IDs. A few example entries displayed by adding `print GLOBAL_GPL` to the code:
+The global posting list is stored internally in `mailpile.postinglist.GLOBAL_GPL` as a dictionary. Dictionary keys are keyword hashes, values are sets of Message Index IDs. A few example entries displayed by adding `print GLOBAL_GPL` to the code:
 
 `{ u's59n1weaos4rz0lzms+yj25m': set([u'12']),`   
 `u'p7mble1uaouodot3oyoejfqt': set([u'C', u'B', u'E', u'7']),`   
@@ -67,5 +67,5 @@ Entries in the posting list cache are flushed progressively to external storage 
 
 #### Security
 
-To improve speed, the keyword index is unencrypted by default. Only the hashes of keywords appear in the index, providing a degree of security even without encryption. By default, dictionary attacks are hindered by appending a (secret) fixed string to each keyword before hashing. Even with this precaution, relations and patterns of emails could conceivably be determined by analysis of the Metadata Index IDs that contain the same keyword. If it is desired to prevent even this type of attack, the keyword index can optionally be encrypted. (See configuration parameters prefs.encrypt_index, prefs.obfuscate_index.) 
+To improve speed, the keyword index is unencrypted by default. Only the hashes of keywords appear in the index, providing a degree of security even without encryption. By default, dictionary attacks are hindered by appending a (secret) fixed string to each keyword before hashing. Even with this precaution, relations and patterns of emails could conceivably be determined by analysis of the Message Index IDs that contain the same keyword. If it is desired to prevent even this type of attack, the keyword index can optionally be encrypted. (See configuration parameters prefs.encrypt_index, prefs.obfuscate_index.) 
 

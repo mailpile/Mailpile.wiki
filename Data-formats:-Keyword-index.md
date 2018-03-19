@@ -28,7 +28,9 @@ The fields are:
     The specified character set is safe for case-insensitive file names used e.g. in Windows.     
 1. Message Index ID. Base36 - variable length - no leading zeros.
 1. (and subsequent fields, if any) Same format as field 2.   
-The fields after field 1 comprise a list of emails that contain the keyword. These are _not_ sorted.
+The fields after field 1 comprise a list of emails that contain the keyword. These are _not_ sorted.   
+
+In one Mailpile instance (which may not be typical) in which about 50,000 emails were indexed, the `kw-journal.dat` file contained about 5,000 lines totaling about 200 kB; the `search` subdirectory contained about 2,000 files totaling about 100 MB.
 
 #### Internal format
 

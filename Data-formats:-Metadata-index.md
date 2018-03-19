@@ -19,7 +19,7 @@ Each line consists of fields delimited by tabs `<HT>` = 09h.
 
 Some fields may contain a list of items delimited by commas = 2Ch.
 
-In one Mailpile instance (which may not be typical) the mailpile.idx file contained about 50,000 entries and occupied about 24 MB (encrypted).
+In one Mailpile instance (which may not be typical) the `mailpile.idx` file contained about 50,000 entries and occupied about 24 MB (encrypted).
 
 #### Fields - contact index lines   
 

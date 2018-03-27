@@ -109,7 +109,7 @@ The message index is written to external storage by `mailpile.search.MailIndex.s
 
 #### Notes
 
-Base64 - As used in the MessageID Hash, underscore = 5Fh represents 63h.
+Base64 - As used in the MessageID Hash, underscore = 5Fh represents value 63.
     (Differs from RFC2045 and RFC4880.)   
 Base36 - Digits (in order) "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"   
 Base36 (lower case) - Digits (in order) "0123456789abcdefghijklmnopqrstuvwxyz"   

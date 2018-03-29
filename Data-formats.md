@@ -14,8 +14,9 @@
 * PGP Keyring
 
 ## Email index formats
-* [Metadata index](https://github.com/mailpile/Mailpile/wiki/Data-formats:-Metadata-index)
-* [Keyword index](https://github.com/mailpile/Mailpile/wiki/Data-formats:-Keyword-index)
+* [[Data formats: Metadata index]]
+* [[Data formats: Keyword index]]
+
 
 ## Other formats
 * JPEG

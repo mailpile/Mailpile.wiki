@@ -6,7 +6,7 @@ The keyword index is structured as a "posting list". A posting list is a mapping
 
 Each keyword is represented by a keyword hash, a string of 24 characters from the set(['_', '+', '0'..'9', 'a'..'z']).
 
-Each message is represented by a Message Index ID from the [Metadata Index](https://github.com/mailpile/Mailpile/wiki/Data-formats:-Metadata-index). It is Base36 - variable length - no leading zeros.
+Each message is represented by a Message Index ID (MSG_MID) from the [Metadata Index](https://github.com/mailpile/Mailpile/wiki/Data-formats:-Metadata-index). It is Base36 - variable length - no leading zeros.
 
 #### External format
 
@@ -25,6 +25,7 @@ Each file consists of lines terminated by `<LF>` = 0Ah. Each line consists of tw
 The fields are:
 1. Keyword hash. All the keyword hash values in a file start with the file name of the keyword index file that contains it (except in the case of `kw-journal.dat`).   
     The lines in a file are _not_ sorted, and more than one line may have the same keyword hash.  
+    When lines have same keyword hash, the Message Index ID lists from all such lines are combined.  
     The specified character set is safe for case-insensitive file names used e.g. in Windows.     
 1. Message Index ID. Base36 - variable length - no leading zeros.
 1. (and subsequent fields, if any) Same format as field 2.   
@@ -45,7 +46,7 @@ The global posting list is stored internally in `mailpile.postinglist.GLOBAL_GPL
 
 The global posting list is loaded from `kw-journal.dat` (after the user has authenticated) by calling `mailpile.postinglist.GlobalPostingList()` from `mailpile.postinglist.search.MailIndex.load()`.
 
-New messages are added to the global posting list by `GlobalPostingList._Append()`, which appends lines to `kw-journal.dat` and then adds them to items in `mailpile.postinglist.GLOBAL_GPL`.
+New messages are added to the global posting list by `GlobalPostingList._Append()`, which appends lines to `kw-journal.dat` and then adds their contents to items in `mailpile.postinglist.GLOBAL_GPL`.
 
 The global posting list is periodically saved to `kw-journal.dat` by `mailpile.postinglist.OldPostingList.save()` called from `mailpile.postinglist._Optimize()`
 

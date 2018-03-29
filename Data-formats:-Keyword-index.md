@@ -45,6 +45,8 @@ The global posting list is stored internally in `mailpile.postinglist.GLOBAL_GPL
 
 The global posting list is loaded from `kw-journal.dat` (after the user has authenticated) by calling `mailpile.postinglist.GlobalPostingList()` from `mailpile.postinglist.search.MailIndex.load()`.
 
+New messages are added to the global posting list by `GlobalPostingList._Append()`, which appends lines to `kw-journal.dat` and then adds them to items in `mailpile.postinglist.GLOBAL_GPL`.
+
 The global posting list is periodically saved to `kw-journal.dat` by `mailpile.postinglist.OldPostingList.save()` called from `mailpile.postinglist._Optimize()`
 
 Parts of the keyword index other than the global posting list are  stored internally in the posting list cache `mailpile.postinglist.PLC_CACHE` as a dictionary. Structurally, each dictionary entry corresponds to a file in `search`; the keys corresponds to the file name while the values are tuples consisting of a time stamp and a second-level dictionary. The second-level dictionary corresponds structurally to the contents of a file in `search` and is similar in format to the global posting list dictionary. Example showing both levels of dictionaries:

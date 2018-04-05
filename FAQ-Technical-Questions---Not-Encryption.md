@@ -1,6 +1,6 @@
-### Will Mailpile run on Windows 8.1, Mac OSX, Linux etc. etc.?
+### Will Mailpile run on Windows 8.1, macOS, Linux etc. etc.?
 
-Mailpile 1.0 should run on Linux, Mac OS X and modern versions of Windows.
+Mailpile 1.0 should run on Linux, macOS and modern versions of Windows.
 
 ### Will mail sent from Mailpile be compatible with other e-mail clients?
 

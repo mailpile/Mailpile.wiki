@@ -26,7 +26,7 @@ The main code for MARS data submission is in: [mailpile/plugins/motd.py](https:/
 
 ### Collecting information
 
-The metrics we would like to collect overlap almost perfectly with how we would like to target announcements to different groups of users; for example there is little or no reason to inform Mac OS X users about a security vulnerability which is specific to Linux, nor to bother Linux users with the information that new Windows packages are available for download.
+The metrics we would like to collect overlap almost perfectly with how we would like to target announcements to different groups of users; for example there is little or no reason to inform macOS users about a security vulnerability which is specific to Linux, nor to bother Linux users with the information that new Windows packages are available for download.
 
 This insight has led to the current implementation of MARS piggy-backing upon Mailpile's Message Of The Day (MOTD), which is how Mailpile downloads information about whether upgrades are available, or whether there is any critical news from the development team to the users of the software (such as warnings about software vulnerabilities).
 

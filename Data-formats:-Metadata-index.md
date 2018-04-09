@@ -79,7 +79,9 @@ The contact index is stored in two attributes of `mailpile.search.MailIndex`.
 ` u'brmdamon@hushmail.com': 12,`   
 ` u'smari@mailpile.is': 31, }`
 
-Attributes EMAILS and EMAIL_IDS are loaded at startup by `mailpile.search.load.process_lines()`.
+`EMAILS_SAVED` is a count of the contact index entries that have been written to external storage, that is, `EMAILS[:EMAILS_SAVED]` have been written while `EMAILS[EMAILS_SAVED:]` have not.
+
+Attributes `EMAILS`, `EMAIL_IDS`, and `EMAILS_SAVED` are loaded at startup by `mailpile.search.load.process_lines()`.
 
 The contact index is written to external storage by `mailpile.search.MailIndex.save()`. Updates are appended to an existing `mailpile.idx` by `mailpile.search.MailIndex.save_changes()`.
 

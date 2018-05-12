@@ -60,8 +60,8 @@ This is a very broad and complex subject, so please accept our apologies in adva
 
 ### Goals 2.2 and 2.3: Privacy and Integrity
 
-* Mailpile will support the OpenPGP and PGP/MIME standards for encryption and digital signatures of e-mail (see below for details).
-   * These standards are flawed in that they do not protect the message headers (including the subject, from and to lines), but they are the only reasonable standard available to us at the moment.
+* Mailpile will support the OpenPGP, PGP/MIME and Autocrypt standards for encryption and digital signatures of e-mail (see below for details).
+   * Mailpile will implement [Memory Hole](https://github.com/autocrypt/memoryhole) to protect message headers, as much as is possible without compromising compatibility.
 * This end-to-end encryption should be augmented by using TLS and/or Tor for message delivery whenever possible, as that can provide at least partial protection for metadata (2.4) and information not protected by the standard OpenPGP encryption, and can compensate for situations where end-to-end encryption is infeasible. Industry best practices should be used in all cases, which means using strong ciphers supporting forward secrecy whenever possible.
 * When the details of the DIME (Dark Mail) protocol are made public, it should be evaluated as an alternate or complementary strategy, as it aims to also provide Privacy, Integrity and in some cases Metadata Privacy (2.4) as well.
 * Other projects to integrate with are LEAP or PEP, for similar reasons.
@@ -106,25 +106,29 @@ For non-technical users this means building in native support for accessing the 
 
 When deploying OpenPGP, the "chicken and egg" problem of encryption not being usable because nobody has PGP keys, and nobody having PGP keys because encryption is never used, needs to be resolved.
 
-Further, the existing methods for assessing the authenticity of PGP keys have traditionally depended on centralized infrastructure (key servers) and the Web of Trust. We have rejected the Web of Trust as a reasonable model due to the fact that it publicizes the social graph of the participants. In accordance to goal 2.4 (Metadata Privacy), the social graph should be kept private. Keyservers may still be useful, but in order to acheive 2.4 care must be taken to communicate anonymously with them (over Tor or other anonymizing networks) so the keyserver itself cannot build profiles of who communicates with whom.
+Mailpile's default mode of PGP key discovery and distribution, will be [Autocrypt](https://autocrypt.org/). Autocrypt embeds keys in message headers and uses an opportunistic model for key discovery and key updates.
+
+Efforts will be made to maintain compatibility with other flavours of OpenPGP (traditional WoT, PEP) and advanced settings will be available for users who want to use key management strategies that differ from those defined by Autocrypt.
+
+Traditional (non-Autocrypt) methods for assessing the authenticity of PGP keys generally depended on centralized infrastructure (key servers) and the Web of Trust. We have rejected the Web of Trust as a reasonable model due to the fact that it publicizes the social graph of the participants. In accordance to goal 2.4 (Metadata Privacy), the social graph should be kept private. Keyservers may still be useful, but in order to acheive 2.4 care must be taken to communicate anonymously with them (over Tor or other anonymizing networks) so the keyserver itself cannot build profiles of who communicates with whom.
 
 Mailpile's PGP key strategy is as follows:
 
-1. Generate keys for all users when Mailpile is first installed.
+1. Generate Autocrypt-compatible keys for all users when Mailpile is first installed.
 2. Help users make safe backups of their key material and passphrase.
 3. Sign mail by default, encrypt when the user requests it or there is a reasonable expectation that the recipient will be able to read it.
-4. Distribute public keys in an ad-hoc/opportunistic manner by attaching them to outgoing mail.
+4. Distribute public keys as Autocrypt headers, or by attaching them to outgoing mail.
 5. Assess key validity using a "Trust upon first use/contact" (TOFU) strategy.
 
 To elaborate on point 3, we consider it strategic (and critical to goal 2.3, Integrity) to make availability of encryption visible by signing. However, it would be counterproductive to encrypt mail when that is likely to inconvenience users to the point that they turn the security systems off. Of particular concern are the many users who read their mail both on a desktop/laptop and on a mobile phone - even if they have a PGP enabled mail client on one device, they may not have it on the other.  Mailpile will need to build up an internal historic profile of how a contact communicates, so it can make a reasonable guess as to when it is "safe" to automatically encrypt outgoing mail.
 
 Regarding 4: Attached keys (and signatures) are confusing to recipients that do not have an OpenPGP enabled e-mail client. We will embed sent keys (and signatures) in HTML wrappers that explain what the contents are for to reduce confusion, and will use similar logic as we use for suggesting encryption to determine whether to attach a key or not. See [issue #1693](https://github.com/mailpile/Mailpile/issues/1693) for details.
 
-Regarding 5: Although TOFU is not impervious to all attacks, it has the benefit of being simple to implement, entirely decentralized (and thus capable of Internet-scale), and provides strong assurance that the person you are communicating with "today" is the same person as you communicated with "yesterday". We believe this is sufficient for many common use cases and is a very clear improvement over today's norm of unencrypted and easily forged mail. Secondary user interfaces will be provided for users that need stronger security assurances than can be provided by the TOFU model.
+Regarding 5: Although Autocrypt and TOFU are not impervious to all attacks, they have the benefit of being simple to implement and entirely decentralized (and thus capable of Internet-scale). It is still possible to provide strong assurance that the person you are communicating with "today" is the same person as you communicated with "yesterday", although that will require diverging from the Autocrypt defaults. We believe this is sufficient for many common use cases and is a very clear improvement over today's norm of unencrypted and easily forged mail. Secondary user interfaces will be provided for users that need stronger security assurances than can be provided by Autocrypt and the TOFU model.
 
 Within Mailpile, the trigger to import and begin trusting a key will be triggered by the user's intent to send mail to someone. We do not want to blindly import all keys, as that opens up the keychain to automated denial-of-service and spam attacks. When a key is imported, historic data from previously received mail (signatures etc.) should be used to increase the odds that we import the correct key.
 
-Our strategy for handling key expiration and revocation is incomplete at this time. It is also very likely that interoperating with other projects, in particular LEAP, will offer alternate models for handling key trust and discovery. This needs to be explored in more detail.
+Our initial strategy for handling key expiration and revocation will be either fully automated (as per Autocrypt) or completely manual (deferred to the user).
 
 
 ## Roadmap
@@ -146,7 +150,7 @@ Our strategy for handling key expiration and revocation is incomplete at this ti
 ### 1.0 release security goals
 
 * Incremental improvements (bugfixes) to all Beta security deliverables
-* Fully implement TOFU key validation and ad-hoc key distribution
+* Fully implement TOFU key validation and Autocrypt key distribution
 * Implement 1st draft of historic security profiling, to enable automatic opportunistic encryption
 * Fully integrate Tor for anonymized communication with key servers (and Gravatar, and others)
 * Improve encryption of data at rest, so it does not increase the odds of data loss
@@ -163,7 +167,7 @@ Our strategy for handling key expiration and revocation is incomplete at this ti
 * Implement "secure UI mode" which disables insecure protocols
 * Implement remote access protocols, so Mailpile can be left running on secure hardware in a secure location
 * Implement automated test suites which test and verify the key aspects of Mailpile's security systems, to prevent regressions
-* Improve compatibility of Mailpile's OpenPGP implementation with Google's end-to-end, Mailvelope and other active e-mail crypto projects
+* Provide the user with UI support for non-Autocrypt key management policies.
 
 ### Post 1.0 security ideas
 

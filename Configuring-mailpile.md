@@ -9,7 +9,11 @@ You can see your profile details from CLI with :
 
 #### Changing your signature
 
-Signature is handled per-profile and is **as far as now accessible only via CLI**. When no signature is set, a promotional message for Mailpile and open-source is inserted as signature.
+##### Using the UI
+
+On the main page, where accounts are listed, click the small person icon next to the account of your choice. There, under "Basic Details", you can set your signature.
+
+##### Or, if you prefer, on the command line:
 
 To set a signature for your profile jdoe@example.com,
 

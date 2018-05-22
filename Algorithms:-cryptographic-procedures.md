@@ -37,7 +37,7 @@ User can toggle by clicking on icon if sender key is available.
 
 ### Cryptographic status   
    
-The cryptographic status of a message is indicated by tags which are stored in the Metadata Index.   
+The cryptographic status of a message is indicated by tags which are stored in the [Metadata Index](https://github.com/mailpile/Mailpile/wiki/Data-formats:-Metadata-index).   
    
 The following tags are used to indicate the signature status of a message:
 

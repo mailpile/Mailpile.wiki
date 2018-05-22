@@ -34,3 +34,43 @@ User can toggle by clicking on icon if sender key is available.
 **No icon:** Message will not be signed.   
 **Checkmark, blue + UNVERIFIED:** Message was signed, signature was good, key not trusted.
 **Checkmark, green + VERIFIED:** Message was signed, signature was good, key is trusted.
+
+### Cryptographic status   
+   
+The cryptographic status of a message is indicated by tags which are stored in the Metadata Index.   
+   
+The following tags are used to indicate the signature status of a message:
+
+` mp_sig-verified`   
+` mp_sig-mixed-invalid`   
+` mp_sig-invalid`   
+` mp_sig-none`   
+` mp_sig-mixed-error`   
+` mp_sig-error`   
+` mp_sig-mixed-unknown`   
+` mp_sig-unknown`   
+` mp_sig-mixed-changed`   
+` mp_sig-changed`   
+` mp_sig-mixed-unsigned`   
+` mp_sig-unsigned`   
+` mp_sig-mixed-expired`   
+` mp_sig-expired`   
+` mp_sig-mixed-revoked`   
+` mp_sig-revoked`   
+` mp_sig-mixed-unverified`   
+` mp_sig-unverified`   
+` mp_sig-mixed-signed`   
+` mp_sig-signed`   
+` mp_sig-mixed-verified`   
+
+The following tags are used to indicate the encryption status of a message:   
+
+` mp_enc-none`   
+` mp_enc-mixed-error`   
+` mp_enc-error`   
+` mp_enc-mixed-decrypted`   
+` mp_enc-decrypted`   
+` mp_enc-mixed-missingkey`   
+` mp_enc-missingkey`   
+` mp_enc-mixed-lockedkey`   
+` mp_enc-lockedkey`   

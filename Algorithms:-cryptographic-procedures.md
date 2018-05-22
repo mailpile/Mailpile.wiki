@@ -35,7 +35,7 @@ User can toggle by clicking on icon if sender key is available.
 **Checkmark, blue + UNVERIFIED:** Message was signed, signature was good, key not trusted.
 **Checkmark, green + VERIFIED:** Message was signed, signature was good, key is trusted.
 
-### Cryptographic status   
+## Cryptographic status   
    
 The cryptographic status of a message is indicated by tags which are stored in the [Metadata Index](https://github.com/mailpile/Mailpile/wiki/Data-formats:-Metadata-index).   
    

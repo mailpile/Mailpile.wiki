@@ -26,9 +26,9 @@ User can toggle by clicking on icon if needed keys are available.
 User can toggle by clicking on icon if sender key is available.
 
 #### Received message window - Crypto state (top, under Subject line)
-**Plaintext/ciphertext:**
-**No icon:** Message was received as plaintext.
-**Padlock, closed, green + ENCRYPTED:** Message was received as ciphertext.   
+**Plaintext/ciphertext:**   
+**No icon:** Message was received as plaintext.   
+**Padlock, closed, green + ENCRYPTED:** Message was received as ciphertext.    
 
 **Unsigned/signed:**
 **No icon:** Message will not be signed.   
@@ -74,3 +74,8 @@ The following tags are used to indicate the encryption status of a message:
 ` mp_enc-missingkey`   
 ` mp_enc-mixed-lockedkey`   
 ` mp_enc-lockedkey`   
+
+The signature and encryption status tag names are the same as the possible `STATUSES` listed in classes `mailpile.crypto.state.SignatureInfo` and `... .EncryptionInfo` respectively.
+
+A message can contain a hierarchy of MIME and OpenPGP structures. The parts of the structures at any level in the heirarchy can be encrypted and/or signed. Consequently the cryptographic status of a message can be complex. The various tags listed above attempt to summarize this complex status in a useful way. The status values are maintained using the methods of `mailpile.crypto.state.CryptoInfo` which are inherited by the two classes referenced above. The status values are attached to MIME parts of messages in attributes `signatureinfo` and `encryptioninfo`, for example by the methods of class `mailpile.crypto.mime.UnwrapMimeCrypto`.
+

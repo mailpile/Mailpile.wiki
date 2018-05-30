@@ -77,5 +77,12 @@ The following tags are used to indicate the encryption status of a message:
 
 The signature and encryption status tag names are the same as the possible `STATUSES` listed in classes `mailpile.crypto.state.SignatureInfo` and `... .EncryptionInfo` respectively.
 
-A message can contain a hierarchy of MIME and OpenPGP structures. The parts of the structures at any level in the heirarchy can be encrypted and/or signed. Consequently the cryptographic status of a message can be complex. The various tags listed above attempt to summarize this complex status in a useful way. The status values are maintained using the methods of `mailpile.crypto.state.CryptoInfo` which are inherited by the two classes referenced above. The status values are attached to MIME parts of messages in attributes `signatureinfo` and `encryptioninfo`, for example by the methods of class `mailpile.crypto.mime.UnwrapMimeCrypto`.
+A message can contain a hierarchy of MIME and OpenPGP structures. The parts of the structures at any level in the heirarchy can be encrypted and/or signed. Consequently the cryptographic status of a message can be complex. The various tags listed above attempt to summarize this complex status in a useful way.
+
+### Setting and maintenance of crypto status
+
+The crypto status attributes of a MIME part `signatureinfo` and `encryptioninfo` are initially set by the methods of `mailpile.crypto.gpgi.py`. They are modified, based on the crypto status of child and parent MIME parts, by the `bubble_up()` and `mix_bubbles()` methods of `mailpile.crypto.state.SignatureInfo` and `... .EncryptionInfo` which are called from classes `mailpile.mailutils.emails.ParseMessage`, `... .EMail`, `mailpile.crypto.mime.UnwrapMimeCrypto`, and `... .UnwrapPlainTextCrypto`. They are accessed, e.g. to set Metadata Index flags, via `mailpile.plugins.cryptostate.meta_kw_extractor()`.
+
+
+
 

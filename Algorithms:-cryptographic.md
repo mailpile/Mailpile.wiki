@@ -37,7 +37,7 @@ User can toggle by clicking on icon if sender key is available.
 
 ## Cryptographic status   
    
-The cryptographic status of a message is indicated by tags which are stored in the [Metadata Index](https://github.com/mailpile/Mailpile/wiki/Data-formats:-Metadata-index).   
+The cryptographic status of a message is indicated by tags which are stored in the [Metadata Index](https://github.com/mailpile/Mailpile/wiki/Data-structures:-Metadata-index).   
    
 The following tags are used to indicate the signature status of a message:
 
@@ -81,7 +81,7 @@ A message can contain a hierarchy of MIME and OpenPGP structures. The parts of t
 
 ### Setting and maintenance of crypto status
 
-The crypto status attributes of a MIME part `signatureinfo` and `encryptioninfo` are initially set by the methods of `mailpile.crypto.gpgi.py`. They are modified, based on the crypto status of child and parent MIME parts, by the `bubble_up()` and `mix_bubbles()` methods of `mailpile.crypto.state.SignatureInfo` and `... .EncryptionInfo` which are called from classes `mailpile.mailutils.emails.ParseMessage`, `... .EMail`, `mailpile.crypto.mime.UnwrapMimeCrypto`, and `... .UnwrapPlainTextCrypto`. They are accessed, e.g. to set [Metadata Index](https://github.com/mailpile/Mailpile/wiki/Data-formats:-Metadata-index) tags, via `mailpile.plugins.cryptostate.meta_kw_extractor()`.
+The crypto status attributes of a MIME part `signatureinfo` and `encryptioninfo` are initially set by the methods of `mailpile.crypto.gpgi.py`. They are modified, based on the crypto status of child and parent MIME parts, by the `bubble_up()` and `mix_bubbles()` methods of `mailpile.crypto.state.SignatureInfo` and `... .EncryptionInfo` which are called from classes `mailpile.mailutils.emails.ParseMessage`, `... .EMail`, `mailpile.crypto.mime.UnwrapMimeCrypto`, and `... .UnwrapPlainTextCrypto`. They are accessed, e.g. to set [Metadata Index](https://github.com/mailpile/Mailpile/wiki/Data-structures:-Metadata-index) tags, via `mailpile.plugins.cryptostate.meta_kw_extractor()`.
 
 
 

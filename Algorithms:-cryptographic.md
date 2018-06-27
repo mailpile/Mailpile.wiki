@@ -20,7 +20,7 @@ A displayed key can be selected by clicking on it.
 **Padlock, open, grey:** Plaintext will be sent.   
 User can toggle by clicking on icon if needed keys are available.
 
-**Unsigned/signed:**
+**Unsigned/signed:**   
 **Hashmarks, grey:** Message will not be signed.   
 **Checkmark, green:** Message will be signed.   
 User can toggle by clicking on icon if sender key is available.
@@ -41,9 +41,6 @@ The cryptographic status of a message is indicated by tags which are stored in t
    
 The following tags are used to indicate the signature status of a message:
 
-` mp_sig-verified`   
-` mp_sig-mixed-invalid`   
-` mp_sig-invalid`   
 ` mp_sig-none`   
 ` mp_sig-mixed-error`   
 ` mp_sig-error`   
@@ -62,6 +59,9 @@ The following tags are used to indicate the signature status of a message:
 ` mp_sig-mixed-signed`   
 ` mp_sig-signed`   
 ` mp_sig-mixed-verified`   
+` mp_sig-verified`   
+` mp_sig-mixed-invalid`   
+` mp_sig-invalid`   
 
 The following tags are used to indicate the encryption status of a message:   
 

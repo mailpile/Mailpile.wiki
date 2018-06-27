@@ -6,7 +6,7 @@ The keyword index is structured as a "posting list". A posting list is a mapping
 
 Each keyword is represented by a keyword hash, a string of 24 characters from the set(['_', '+', '0'..'9', 'a'..'z']).
 
-Each message is represented by a Message Index ID (MSG_MID) from the [Metadata Index](https://github.com/mailpile/Mailpile/wiki/Data-formats:-Metadata-index). It is Base36 - variable length - no leading zeros.
+Each message is represented by a Message Index ID (MSG_MID) from the [Metadata Index](https://github.com/mailpile/Mailpile/wiki/Data-structures:-Metadata-index). It is Base36 - variable length - no leading zeros.
 
 #### External format
 

@@ -14,8 +14,8 @@
 * PGP Keyring
 
 ## Email index formats
-* [[Data formats: Metadata index]]
-* [[Data formats: Keyword index]]
+* [[Data structures: Metadata index]]
+* [[Data structures: Keyword index]]
 
 
 ## Other formats

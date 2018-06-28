@@ -7,7 +7,7 @@ The documentation for each packaging solution generally lives in README files wi
 
 ## Common elements, branch/version policy
 
-The Mailpile build systems are geared towards generating *nightly* or *release* packages, which are made available to our users on [our the Mailpile download page](https://www.mailpile.is/download/). Our aim is to automate all packaging work, so we can provide timely security- and feature updates to our users.
+The Mailpile build systems are geared towards generating *nightly* or *release* packages, which are made available to our users on [the official Mailpile download page](https://www.mailpile.is/download/). Our aim is to automate all packaging work, so we can provide timely security- and feature updates to our users.
 
 Our branch policy, as it relates to users and releases is as follows:
 

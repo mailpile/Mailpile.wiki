@@ -33,14 +33,14 @@ The Github release branches contain i18n localization files that pertain to that
 
 ## Debian packaging
 
-Code: [packages/debian](../blob/master/packages/debian/), [packages/Dockerfile_debian](../blob/master/packages/Dockerfile_debian), [Makefile](../blob/master/Makefile)
+Code: [packages/debian](../tree/master/packages/debian/), [packages/Dockerfile_debian](../blob/master/packages/Dockerfile_debian), [Makefile](../blob/master/Makefile)
 
 The `Makefile` contains a `dpkg` recipe which builds a Debian package for the currently checked out version of Mailpile (using Docker).
 
 
 ## Windows packaging
 
-Code: [packages/windows-wix](../blob/master/packages/windows-wix/)
+Code: [packages/windows-wix](../tree/master/packages/windows-wix/)
 
 Python scripts use [WIX](http://wixtoolset.org/) to generate MSI packages for Mailpile. For most of our 3rd party dependencies, we currently import binaries as released by the upstream projects.
 
@@ -49,6 +49,6 @@ Python scripts use [WIX](http://wixtoolset.org/) to generate MSI packages for Ma
 
 ## MacOS packaging
 
-Code: [packages/macos](../packages/macos/)
+Code: [packages/macos](../tree/master/packages/macos/)
 
 Scripts download and build 3rd party dependencies from [homebrew](https://brew.sh/).

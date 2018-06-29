@@ -21,13 +21,15 @@ Major changes that are likely to impact stability will take place on other (hope
 
 The Github master branch contains no i18n localization files, as translation work currently takes place outside Github (on [Transifex](https://www.transifex.com/otf/mailpile/mailpilepot/)).
 
+The Github master branch contains no 3rd party Javascript libraries, those are installed from upstream using bower.
+
 ### release/X.Y
 
 Release packages are built from the Github release branches.
 
 Each point release (e.g. `1.0`) will get its own branch. During beta or release candidate development phases, these branches may receive feature updates, but once a release has been announced the only code changes should be bugfixes. Code-related bugfixes should be accompanied by an update to the third version number (`1.0.X`).
 
-The Github release branches contain i18n localization files that pertain to that specific release of the code. Translations may be updated and new packages built without incrementing the version number.
+The Github release branches contain i18n localization files and 3rd party Javascript that pertain to that specific release of the app. Translations may be updated and new packages built without incrementing the version number; changes to the Javascript however should be considered code changes and reflected in an increased version.
 
 -------------------------------------------------------------------------------------------------------------------
 

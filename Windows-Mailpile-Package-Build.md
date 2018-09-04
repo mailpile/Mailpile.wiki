@@ -89,14 +89,20 @@ Of the two, `bootstrap` should be preferred for reproducible builds, and `export
 
 ### Specifying an alternate branch or repository ###
 
-By default, `provide` copies the current repository checkout, cleanly resets it, then performs a build. This nicely avoids re-checking out submodules etc. that might otherwise slow down a build, and is generally what people want most of the time. You can ask `provide` to build a specific branch/checkout from a specific repository at configuration time:
+By default, `provide` copies the current repository checkout, cleanly resets it, then performs a build. This nicely avoids re-checking out submodules etc. that might otherwise slow down a build, and is generally what people want most of the time. You can ask `provide` to build a specific branch/checkout from a specific repository at configuration time. In a configuration file, at the following to the relevant bootstrap/base section:
 
 ```
   "mailpile": {
     "commit": "<branch name or commit hash>",
     "repo": "<url to a mailpile git repository>"
   }
-``
+```
+
+Or on the command line, add the following option:
+
+```
+--config_mailpile="{\"commit\": \"<branch name or commit hash>\", \"repo\": \"<url to a mailpile git repository>\"}"
+```
 
 ### Build Scripts ###
 

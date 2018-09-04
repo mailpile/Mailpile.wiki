@@ -87,6 +87,22 @@ At it's core, provide evaluates a declarative configuration JSON, building a one
 
 Of the two, `bootstrap` should be preferred for reproducible builds, and `export` should be preferred for debugging.
 
+### Building the installer for multiple languages ###
+
+The build script primarily relies on wixtooset's language support for localized installers. Mailpile localization itself is a separate topic handled at run time. To build installers in a specific language, specify a list of wix 'cultures' to build. On the command line (if directly using `export`):
+
+```
+--config_package_cultures="[\"fr-fr\",\"en-us\",\"en-gb\"]"
+```
+
+In the root of the configuration file(or `bootstrap` configuration):
+
+```
+   "package_cultures": ["fr-fr","en-us"]
+```
+
+One installer will be created for each localization in the output directory.
+
 ### Specifying an alternate branch or repository ###
 
 By default, `provide` copies the current repository checkout, cleanly resets it, then performs a build. This nicely avoids re-checking out submodules etc. that might otherwise slow down a build, and is generally what people want most of the time. You can ask `provide` to build a specific branch/checkout from a specific repository at configuration time. In a configuration file, add the following to the root configuration object:

@@ -4,7 +4,11 @@ Mailpile uses the [WIX toolset](http://wixtoolset.org/) to generate an MSI packa
 
 There are READMEs in the code base that describe how various components work, and detailed help screens for the tools in use. This page aims to stitch them all together at a high level.
 
-## Quick-Start: Generating a turn-key package ##
+## Quick-Start ##
+
+If you're looking to create a regular or signed package, look no further! These two sections describe how to go from zero to building packages.
+
+### Generating a basic package ###
 
 Generating a package requires python (either 2.7 or 3.x), git, and a checkout of mailpile(~1.0.0rc3 or later). The build script is very configurable in effort to be portable/reproducible. Assuming `git` is on your PATH, building is as simple as changing directory to where you'd like the output, and invoking the build script:
 
@@ -15,7 +19,9 @@ python.exe path\to\mailpile\packages\windows-wix\provide -i path\to\mailpile\pac
 If git isn't on your path, you can specify it's location:
 
 ``` sh
-python.exe path\to\mailpile\packages\windows-wix\provide -i path\to\mailpile\packages\windows-wix\provide-example-fork.json --configure-git=path\to\git.exe
+python.exe path\to\mailpile\packages\windows-wix\provide ^
+ -i path\to\mailpile\packages\windows-wix\provide-example-fork.json ^
+ --configure-git=path\to\git.exe
 ```
 
 It will download, process, and package dependencies, preparing a "package" directory in your current directory. *You will need to manually grant privileges to unpack win4gpg when prompted.* The directory will contain several files:
@@ -29,16 +35,38 @@ It will download, process, and package dependencies, preparing a "package" direc
 
 The first should be sufficient to install mailpile. If making a release, it is recommended to keep the remainder for troubleshooting/archival purposes.
 
-## Quick-Start: Generating a signed package ##
+### Generating a signed package ###
 
 The `provide` script supports signing *all* PDE package content if `signtool.exe` and a code signing certificate is available. To secure `signtool.exe`, install the windows SDK(if only installing the code-signing checkbox, the install size is only a few MB). 'provide` will attempt to find the most recent version of `signtool.exe` installed (the SDK version bumps very regularly)--you can check if it's found it by invoking `python.exe mailpile\packages\windows-wix\provide -h` and looking for the default value of `--config_signtool`: If it is not simply `signtool.exe`, `provide` was able to find a version of the windows SDK. If need you can manually specify `signtool.exe` on the command line:
 
 ``` sh
-python.exe path\to\mailpile\packages\windows-wix\provide -i path\to\mailpile\packages\windows-wix\provide-example-fork.json --config_signtool="C:\Program Files(x86)\Windows Kits\10\bin\10.0.17134.0\x86\signtool.exe"
+python.exe path\to\mailpile\packages\windows-wix\provide ^
+ -i path\to\mailpile\packages\windows-wix\provide-example-fork.json ^
+ --config_signtool="C:\Program Files(x86)\Windows Kits\10\bin\10.0.17134.0\x86\signtool.exe"
 ```
 To actually sign the build, you must provide the path to the code signing certificate and password for the certificate:
 
 ``` sh
-python.exe path\to\mailpile\packages\windows-wix\provide -i path\to\mailpile\packages\windows-wix\provide-example-fork.json --config_signing_key=path\to\code_signing_key.p12 --config_signing_passwd=a_very_secure_passwd
+python.exe path\to\mailpile\packages\windows-wix\provide ^
+ -i path\to\mailpile\packages\windows-wix\provide-example-fork.json ^
+ --config_signing_key=path\to\code_signing_key.p12 ^
+ --config_signing_passwd=a_very_secure_passwd
 ```
 The build proceeds exactly like a regular build, except that all PDE (exe, dll, msi) content is signed.
+
+## Maintaining/Configuring Provide ##
+
+The `provide` script is highly configurable. In part, this is to facilitate portable/reproducible builds. It also facilitates maintainability and customization points by allowing various configuration points to be re-targeted at a very high level. Provide works by fetching and caching dependencies, processing them into a portable install state, and packaging them. It is also designed to safely decouple working state from package state.
+
+### Updating Dependency Sources ###
+
+Dependency sources are kept in a simple JSON file: `mailpile\packages\windows-wix\resources.json`. They can be updated as needed: Either directly edit the JSON(providing URLs and SHA1s), or use the helper program `mailpile\packages\windows-wix\provide\cache.py` to calculate the SHA1s for you:
+
+```sh
+python.exe mailpile\packages\windows-wix\provide\cache.py ^
+ -c mailpile\packages\windows-wix\download_cache ^
+ -r mailpile\packages\windows-wix\resource.json ^
+ -i "[\"resource_hacker\", \"https://www.mailpile.is/files/windows-deps/20180901/resource_hacker.zip\", \"optionally replace the previous comment text with this text\"]"
+```
+
+Resources are identified by a common name throughout the build scripts to decouple build script uses from remote sources.

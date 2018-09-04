@@ -8,7 +8,7 @@ There are READMEs in the code base that describe how various components work, an
 
 If you're looking to create a regular or signed package, look no further! These two sections describe how to go from zero to building packages.
 
-### Generating a basic package ###
+### Generating a Plain Package ###
 
 Generating a package requires python (either 2.7 or 3.x), git, and a checkout of mailpile(~1.0.0rc3 or later). The build script is very configurable in effort to be portable/reproducible. Assuming `git` is on your PATH, building is as simple as changing directory to where you'd like the output, and invoking the build script:
 
@@ -54,13 +54,9 @@ python.exe path\to\mailpile\packages\windows-wix\provide ^
 ```
 The build proceeds exactly like a regular build, except that all PDE (exe, dll, msi) content is signed.
 
-## Maintaining/Configuring Provide ##
+## Maintaining Dependencies ##
 
-The `provide` script is highly configurable. In part, this is to facilitate portable/reproducible builds. It also facilitates maintainability and customization points by allowing various configuration points to be re-targeted at a very high level. Provide works by fetching and caching dependencies, processing them into a portable install state, and packaging them. It is also designed to safely decouple working state from package state.
-
-### Updating Dependency Sources ###
-
-Dependency sources are kept in a simple JSON file: `mailpile\packages\windows-wix\resources.json`. They can be updated as needed: Either directly edit the JSON(providing URLs and SHA1s), or use the helper program `mailpile\packages\windows-wix\provide\cache.py` to calculate the SHA1s for you:
+Provide works by fetching and caching dependencies, processing them into a portable install state, and packaging them. From time to time it will be necessary to update or modify external dependencies for the build script. Dependency sources are kept in a simple JSON file: `mailpile\packages\windows-wix\resources.json`. They can be updated as needed: Either directly edit the JSON(providing URLs and SHA1s), or use the helper program `mailpile\packages\windows-wix\provide\cache.py` to calculate the SHA1s for you:
 
 ```sh
 python.exe mailpile\packages\windows-wix\provide\cache.py ^
@@ -69,4 +65,39 @@ python.exe mailpile\packages\windows-wix\provide\cache.py ^
  -i "[\"resource_hacker\", \"https://www.mailpile.is/files/windows-deps/20180901/resource_hacker.zip\", \"optionally replace the previous comment text with this text\"]"
 ```
 
-Resources are identified by a common name throughout the build scripts to decouple build script uses from remote sources.
+Resources are identified by a common name throughout the build scripts to decouple build script uses from remote sources. Currently mailpile uses the following sources as part of the build:
+
+* CPython 2.7: `provide` downloads the known-good version, configures it with required packages, strips unnecessary additions, then either partially(fork build) or entirely(bootstrap build) uses it for the rest of the build.
+* Tor: Bundled as a dependency.
+* Win4gpg: provides relatively recent GPG infrastructure. Portable version used--see their documentation about "mkportable".
+* OpenSSL: Bundled as a dependency.
+* Resource Hacker: Used to make mailpile-branded python and wpython executable, not shipped in package.
+* Mailpile and submodules: Checked-out or copied and reset to a specific commit(default most recent on current branch).
+
+## Customizing the Build ###
+
+The `provide` script is highly configurable. In part, this is to facilitate portable/reproducible builds. It also facilitates maintainability and customization points by allowing various configuration points to be re-targeted at a very high level. It is also designed to safely decouple working state from package state.
+
+### Configuration file ###
+
+At it's core, provide evaluates a declarative configuration JSON, building a one-off context in the process. The JSON key-value pairs are as described by `python.exe provide -h`. Configuration is evaluated lazily from one of two entry points:
+
+* `export`: Export accepts a dictionary of build targets to export(copy) locations. It constructs each specified target and copies it to the specified location. The standard configuration for export is `{"package": ".\\package\"}`: construct the msi package product directory and copy it to the directory named `package`. *Multiple targets can be specified to help debug packaging issues.*
+* `bootstrap`: Bootstrap accepts a configuration to evaluate *within the build context*. It allows you to ensure the build script version exactly matches the content being built. Bootstrap sets up python and a mailpile checkout/clean copy, then invokes the version of `provide` within that checkout with the configuration specified. A few items are carried over: log level, cache location, git path, etc.; however it is necessary to nest an export configuration within bootstrap. (Yes, multiple bootstrap recursion is possible, though _not at all recommended_.
+
+Of the two, `bootstrap` should be preferred for reproducible builds, and `export` should be preferred for debugging.
+
+### Specifying an alternate branch or repository ###
+
+By default, `provide` copies the current repository checkout, cleanly resets it, then performs a build. This nicely avoids re-checking out submodules etc. that might otherwise slow down a build, and is generally what people want most of the time. You can ask `provide` to build a specific branch/checkout from a specific repository at configuration time:
+
+```
+  "mailpile": {
+    "commit": "<branch name or commit hash>",
+    "repo": "<url to a mailpile git repository>"
+  }
+``
+
+### Build Scripts ###
+
+Targets are provided by as a modular/extensible scripting framework. See `mailpile/packages/windows-wix/README.md`.

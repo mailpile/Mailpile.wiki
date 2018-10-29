@@ -62,8 +62,10 @@ The Windows and Mac packages include our main dependencies, including Python, Gn
 
 Non-critical updates will be deployed on a 3-month schedule as follows:
 
-   * Nightly's and Release will update their depencencies every 3 months, on the 15th day.
+   * Nightly's and Release will update their dependencies every 3 calendar months, on the 15th day.
       * Nightly will update from our upstream sources (projects themselves or packages, such as homebrew)
+      * If incompatibilities are found in Nightly, rolling forward will be attempted during the first two
+        months of the 3 month period, or reverted to the previous bundle during the last month.
       * Release will update to the bundled dependencies used by Nightly in the previous period
 
-Dealing with critical security updates will be a manual procedure, which is yet to be defined and documented.
+Dealing with critical security updates will be a manual procedure and a judgement call (not all security vulnerabilities will impact our use of the underlying tools), which is yet to be defined and documented.

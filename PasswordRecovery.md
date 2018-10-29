@@ -1,8 +1,8 @@
 ## Abstract
 
-NOTE: WORK IN PROGRESS!
+WARNING: This document is an **OBSOLETE** proposal for a protocol for decentralized passphrase and password recovery.
 
-This document proposes a protocol for decentralized passphrase and password recovery.
+(Mailpile's current strategy is to require users regularly use their passphrase (so it doesn't get forgotton) and automate and encourage backups of critical key material and settings.)
 
 ## Discussion
 

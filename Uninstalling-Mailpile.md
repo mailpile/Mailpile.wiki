@@ -14,6 +14,7 @@ To uninstall Mailpile do the following:
    * The `Mailpile` folder you cloned from Github
    * The `Mailpile.app` in Applications, on a Mac
    * Use the uninstaller app created during installation on Windows
+   * Use your OS package manager, e.g. `sudo apt remove mailpile`
 
 * Delete your Mailpile data folder, it lives in your home directory.
    * On *nix system that is usually `/home/username/.local/share/Mailpile`

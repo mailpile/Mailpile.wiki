@@ -29,7 +29,7 @@ Release packages are built from the Github release branches.
 
 Each point release (e.g. `1.0`) will get its own branch. During beta or release candidate development phases, these branches may receive feature updates, but once a release has been announced the only code changes should be bugfixes. Code-related bugfixes should be accompanied by an update to the third version number (`1.0.X`).
 
-The Github release branches contain i18n localization files and 3rd party Javascript that pertain to that specific release of the app. Translations may be updated and new packages built without incrementing the version number; changes to the Javascript however should be considered code changes and reflected in an increased version.
+The Github release branches contain i18n localization files and 3rd party Javascript that pertain to that specific release of the app. Translations may be updated and new packages built without incrementing the version number; changes to the Javascript or bundled dependencies (see below) however should be considered code changes and reflected in an increased version.
 
 -------------------------------------------------------------------------------------------------------------------
 
@@ -54,3 +54,16 @@ Python scripts use [WIX](http://wixtoolset.org/) to generate MSI packages for Ma
 Code: [packages/macos](../tree/master/packages/macos/)
 
 Scripts download and build 3rd party dependencies from [homebrew](https://brew.sh/).
+
+
+## Bundled Dependency Update Policy
+
+The Windows and Mac packages include our main dependencies, including Python, GnuPG, Tor and OpenSSL. Any or all of these may receive updates at any time, which should eventually be reflected in our packages.
+
+Non-critical updates will be deployed on a 3-month schedule as follows:
+
+   * Nightly's and Release will update their depencencies every 3 months, on the 15th day.
+      * Nightly will update from our upstream sources (projects themselves or packages, such as homebrew)
+      * Release will update to the bundled dependencies used by Nightly in the previous period
+
+Dealing with critical security updates will be a manual procedure, which is yet to be defined and documented.

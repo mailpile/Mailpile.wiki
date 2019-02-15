@@ -1,3 +1,9 @@
+### I'm a user, how can I help - or get help?
+
+Our [community discourse](https://community.mailpile.is/), has [a support category](https://community.mailpile.is/c/support). Please feel free to ask questions there or volunteer your time to help others.
+
+You can also use the forum to post tips and tricks, success stories, or discuss potential new features.
+
 ### I am a developer, how can I help?
 
 Take a look at our [Github page](https://github.com/mailpile/Mailpile), we have a very long list of open issues.

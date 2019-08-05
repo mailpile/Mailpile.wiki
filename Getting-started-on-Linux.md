@@ -6,7 +6,7 @@ Mailpile is developed and tested most heavily on Debian and Debian-based distrib
 
 Mailpile requires a number of different packages in order to run. Specifically:
 
- * GnuPG _(preferably on the 1.x branch for now, as Mailpile doesn't currently act as a GPG Agent)_
+ * GnuPG
  * OpenSSL
  * Python 2.7+
  * Lxml

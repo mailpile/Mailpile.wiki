@@ -84,4 +84,4 @@ Keywords are unicode strings of two types:
 
 The following is an incomplete list of keyword labels. A message may have more than one keyword with the same label.
 
-`[date]:u ` - UTC date (hex s since the epoch) - there are keywords for the message time stamp (MSG_DATE in the [metadata index](https://github.com/mailpile/Mailpile/wiki/Data-structures:-Metadata-index)) and for the time at which Mailpile processed the message.
+`[date]:u ` - hex UTC date (days since the epoch) - there are keywords for the message time stamp (MSG_DATE in the [metadata index](https://github.com/mailpile/Mailpile/wiki/Data-structures:-Metadata-index)) and for the time at which Mailpile processed the message.

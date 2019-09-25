@@ -74,3 +74,14 @@ Entries in the posting list cache are flushed progressively to external storage 
 
 To improve speed, the keyword index is unencrypted by default. Only the hashes of keywords appear in the index, providing a degree of security even without encryption. By default, dictionary attacks are hindered by appending a (secret) fixed string to each keyword before hashing. Even with this precaution, relations and patterns of emails could conceivably be determined by analysis of the Message Index IDs that contain the same keyword. If it is desired to prevent even this type of attack, the keyword index can optionally be encrypted. (See configuration parameters prefs.encrypt_index, prefs.obfuscate_index.) 
 
+#### Keyword extraction
+
+Keywords are unicode strings of two types:
+* words copied from the body and headers of a message with some processing (e.g. conversion to lower case), referred to here as _literal keywords_
+* strings in the form `[item]:[item label]` where `[item label]` identifies the type of information encoded in `[item]` (typically metadata) and ':' prevents collisions with literal keywords; known here as _labeled_ keywords.
+
+##### Labeled keywords
+
+The following is an incomplete list of keyword labels. A message may have more than one keyword with the same label.
+
+`date:u ` - UTC date (hex s since the epoch) - there are keywords for the message time stamp (MSG_DATE in the metadata index and for the time at which Mailpile processed the message.

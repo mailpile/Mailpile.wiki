@@ -10,6 +10,6 @@ Instances of class `mailpile.config.manager.ConfigManager` (typically called `co
 The GlobalPostingList class is used differently from the Session and ConfigManager classes:
 * instances of the class are not linked from other classes; instead,
 * a global [`mailpile.postinglist.GLOBAL_GPL`](https://github.com/mailpile/Mailpile/wiki/Data-structures:-Keyword-index) is used to hold the data that is used and maintained by by the class;
-* `classmethod`s are used to perform most functions of the class.
+* classmethods are used to perform most functions of the class.
 
 

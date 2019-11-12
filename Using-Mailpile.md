@@ -102,24 +102,23 @@ setting:
 
 ### Tags and filters ###
 
-Mailpile allows you to create tags and attach any number of tags to each
-message.  For example:
+Tags are a central concept in Mailpile's design and can denote status, context, importance and many other properties of your emails. For example `Spam`, `Inbox` and `Document` are implemented by tags. You can create your own tags in the Web GUI by clicking the `Add` button on the bottom left or via the command line :
 
-    mailpile> tags/add Inbox
-    ...
-    mailpile> search to:bre from:klaki
-    ...
-    mailpile> tag +Inbox all
-    ...
-    mailpile> inbox
-    ...
+    mailpile> tags/add Important
+    Added tags: Important
+    mailpile> search from:Boss
+      1  Boss   Important Meeting on Thursday           (Inbox)Wednesday
+    mailpile> tag +Important all
+    Tagged Important (1 conversation)
+    mailpile> Important
+      1  Boss   Important Meeting on Thursday           (Inbox)Wednesday
 
 The `tag` command accepts a single tag name, prefixed with a `+` or `-`
 (for adding or removing the tag), followed by a description of messages.
 The message description can be:
 
-- `all` will affect all messages
-- `these` will affect currently listed messages
+- `all` will affect all messages from the last search
+- `these` will affect currently listed messages from the last search
 - A list of numbers or ranges (`1 2 3 5-10 15`)
 
 All these are relative to the last search, so `1` is the first result
@@ -127,6 +126,10 @@ of the most recent search and `all` would be all matching messages.
 
 Tags names are themselves recognized as specialized search commands in
 the `mailpile` CLI.
+
+Tags come in two flavors: Attributes or categories. An email can have an arbitrary amount of attributes. Attributes can be used to implement concepts like `todo`, `stars` or flags from other email clients. Adding an attribute via the GUI to an email will not remove other attributes. On the other hand adding an email to a category via the GUI will remove other categories from this email.
+
+Tags can also have a parent tag. Searches for the parent tag will automatically include all messages tagged with the child tag. If you have an `2010` tag with its parent tag `Archive`, searching for `Archive` will also find all emails tagged with `2010`. The UI currently only supports one level of parent/child relationships. 
 
 If you want Mailpile to automatically tag (or untag) messages based on
 certain search criteria, you can use the `filter` command instead:

@@ -11,15 +11,15 @@ This is currently a catch all page for people who run into issues with new or ex
 - [Notification messages are acting wonky](#notification-messages-are-acting-wonky)
 - [Delete & Start from Scratch](#delete--start-from-scratch)
 
-*If you're comfortable on the command line (CLI), make sure you have [debugging enabled](https://github.com/mailpile/Mailpile/wiki/Development-guide#turning-on-debugging) as it will greatly increase figuring how what isn't working*
+*If you're comfortable on the command line (CLI), make sure you have [debugging enabled](https://github.com/mailpile/Mailpile/wiki/Development-guide#turning-on-debugging) as it will greatly increase figuring out what isn't working*
 
 *Any filesystem operation on mailpile data files (those lying in your `~/.local/share/mailpile`) **should not be done on a running mailpile***.
 
 ## Search Index and History
 
-### I broke my search index, how to fix it ?
+### I broke my search index, how do I fix it ?
 
-If you use development version and follow updates, it's possible your search index get damaged at some point (e.g: format change), the symptom is only recent messages are searchable. To rebuild your whole search index:
+If you use the development version and follow updates, it's possible your search index got damaged at some point (e.g: format change), the symptom is that only recent messages are searchable. To rebuild your whole search index:
 
 1. Ensure mailpile is shut down
 2. remove `~/.local/share/Mailpile/default/kw-journal.dat` file (if any)

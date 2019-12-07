@@ -22,23 +22,23 @@ This is currently a catch all page for people who run into issues with new or ex
 If you use the development version and follow updates, it's possible your search index got damaged at some point (e.g: format change), the symptom is that only recent messages are searchable. To rebuild your whole search index:
 
 1. Ensure mailpile is shut down
-2. remove `~/.local/share/Mailpile/default/kw-journal.dat` file (if any)
-3. remove `~/.local/share/Mailpile/default/search/` directory
-4. start mailpile and login
-5. in mailpile shell, do an empty search: `search` 
-6. in mailpile shell, do a `rescan all` and be patient :).
+2. Remove `~/.local/share/Mailpile/default/kw-journal.dat` file (if any)
+3. Remove `~/.local/share/Mailpile/default/search/` directory
+4. Start mailpile and login
+5. In the mailpile shell, do an empty search: `search` 
+6. In the mailpile shell, do a `rescan all` and be patient :).
 
 This operation is harmless (does not destroy tag information or anything else), but it may take a while!
 
-### I broke my search history, how to fix it ?
+### I broke my search history, how do I fix it ?
 
 
-Your search history may get damaged at some point (e.g: data corruption), the symptom is an error at login, like `ValueError: insecure string pickle`. To flush your search history.
+Your search history may get damaged at some point (e.g: data corruption), the symptom is an error at login, like `ValueError: insecure string pickle`. To flush your search history:
 
 1. Ensure mailpile is shut down
-2. remove `~/.local/share/Mailpile/default/search-history.dat` file
-3. start mailpile and login
-4. in mailpile shell, do an empty search: `search` 
+2. Remove `~/.local/share/Mailpile/default/search-history.dat` file
+3. Start mailpile and login
+4. In mailpile shell, do an empty search: `search` 
 
 ---
 
@@ -107,7 +107,7 @@ It is a good idea to make a backup of any mail you have downloaded, before perfo
 4. Use `export` to make a copy of the mail
 5. Use `add` to re-add the exported mail to your Mailpile (optional)
 
-Note: this procedure applies to any mail you can find with a search, not just mail source data - just skip step 1 and use what ever search describes the mail you want backed up / exported.
+Note: this procedure applies to any mail you can find with a search, not just mail source data, just skip step 1 and use whatever search describes the mail you want backed up / exported.
 
 Examples:
 
@@ -200,7 +200,7 @@ Examples of relevant commands:
     $ ./mp
     ImportError: No module named jinja2
 
-Check that you're using a recent version of virtualenv (1.7 doesn't work, 1.11 does).
+Check that you're using a more recent version of virtualenv (1.7 doesn't work, 1.11 does).
 
 Virtualenv works by overriding the `python` command in your current shell by modifying `PATH`.
 

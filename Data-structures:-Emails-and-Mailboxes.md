@@ -18,8 +18,14 @@ The first level subdirectories also contain a file wervd.ver which in this versi
 
 Mailboxes are defined by entries in `mailpile.cfg`. Each account has a 12 digit identifier. Each mailbox in the account has an entry `config/sources/[account id]/mailbox/[mailbox id]`. The [mailbox id] is 4 characters from the set (0..9,a..z) and is used to identify the mail box in the message location pointer (field 2) of the metadata index. The `mailpile.cfg` entry contains a parameter `local` which is the virtual file system path /Mailpile$/mail/[subdirectory] to the mailbox in the subdirectory mail of the homedir; a parameter `name` which is the user's name for the mailbox; and a parameter `path`. The `path` is a reference to another `mailpile.cfg` entry that identifies a mail source (e.g. for mailboxes receiving emails from an IMAP server) or a file path from which the mailbox was imported (e.g. in the case of a Thunderbird mbox file).  
 
-Mailboxes are also represented by pickled data s__tructures in files in the `homedir` with file names `pickled-mailbox.[mailbox id]`. These files contain a list of emails in the mailbox, in the form of their file names in the mail subdirectory hierarchy. Attributes of the pickled object contain **absolute** paths to the mail subdirectory associated with the mailbox and its `cur`, `new` and `tmp` subdirectories.
+Mailboxes are also represented by pickled data structures in files in the `homedir` with file names `pickled-mailbox.[mailbox id]`. The first line of these files indicate that the data structures are of class mailpile.mailboxes.wervd.MailpileMailbox.These files contain a list of emails in the mailbox, in the form of their file names in the mail subdirectory hierarchy. Attributes of the pickled object contain **absolute** paths to the mail subdirectory associated with the mailbox and its `cur`, `new` and `tmp` subdirectories.
 
-#### Internal format
+#### Internal format - Mailboxes
 
-Watch this space!
+There are multiple classes called `MailpileMailbox`. Some relate to POP3 mail sources (not documented here) or sources identified as "obsolete, handled as local" in comments in "defaults.py". Class `mailboxes.maildir.MailpileMailbox` is used only relative to these POP3 or obsolete mail sources.
+
+This leaves class `mailboxes.wervd.MailpileMailbox` which is derived from the Python library class mailbox.Maildir using the factory class `mailpile.mailboxes.UnorderedPicklable`.
+
+ 
+
+

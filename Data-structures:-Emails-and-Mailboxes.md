@@ -24,7 +24,7 @@ Mailboxes are also represented by pickled data structures in files in the `homed
 
 There are multiple classes called `MailpileMailbox`. Some relate to POP3 mail sources (not documented here) or sources identified as "obsolete, handled as local" in comments in `defaults.py`. Class `mailboxes.maildir.MailpileMailbox` is used only relative to these POP3 or obsolete mail sources.
 
-This leaves class `mailboxes.wervd.MailpileMailbox` which is derived from the Python library class `mailbox.Maildir` using the factory class `mailpile.mailboxes.UnorderedPicklable` and is the class of the objects in the `pickled-mailbox` files listed above.
+This leaves class `mailboxes.wervd.MailpileMailbox` which is derived from the Python library class `mailbox.Maildir` using the factory class `mailpile.mailboxes.UnorderedPicklable` and is the class of the objects in the `pickled-mailbox` files described above.
 
  
 

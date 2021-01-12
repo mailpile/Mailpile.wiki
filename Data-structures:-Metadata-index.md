@@ -36,7 +36,7 @@ In one Mailpile instance (which may not be typical) the `mailpile.idx` file cont
 1. Message location pointer. List (but usually just one) of hex - 14 digits   
     May be blank e.g. when snippet contains '(missing message)'.   
     Digits 0-4: Mailbox.   
-        Refers to subdirectory paths listed in mailpile.cfg, section config/sys/mailbox.   
+        Refers to subdirectory paths listed in mailpile.cfg, section  `config/sources/[mail source]/mailbox/[mailbox]/local`.   
     Digits 5-14: File name of message.          
 1. MessageID Hash. Base64 - 27 digits representing 160 bits.
     This is the SHA1 hash of the MessageID if it exists.   

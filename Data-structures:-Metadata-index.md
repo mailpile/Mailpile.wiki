@@ -46,12 +46,12 @@ In one Mailpile instance (which may not be typical) the `mailpile.idx` file cont
 1. To field as a list of Base36 Contact Index IDs. 
 1. Cc field as a list of Base36 Contact Index IDs.
 1. Size. Base36 - variable length. Message size in units of 1024 octets.
-1. Subject field as it appears in the message.
-1. Snippet of the message body. Sometimes '(missing message)'.   
-    See search.MailIndex.add_new_ghost()   
+1. Subject field as it appears in the message.Sometimes '(missing message)'.
+1. Snippet of the message body.   
+    Contains {G} when Snippet contains '(missing message)'.  
+    See search.MailIndex.add_new_ghost()     
 1. Tags. List of Base36 (lower case) tag IDs.
-    e.g. ID xxx refers to mailpile.cfg section config/tags/xxx.   
-    Contains {G} when Snippet contains '(missing message)'. 
+    e.g. ID xxx refers to mailpile.cfg section config/tags/xxx.
 1. Replies. List of Base36 Message Index IDs.
 1. Conversation ID. Base36, or two Base36 separated by slash / = 2Fh.   
 Constants (MSG_MID, MSG_PTRS, MSG_ID, MSG_DATE, ... ) that identify these fields are defined in mailpile.index.msginfo.MessageInfoConstants.

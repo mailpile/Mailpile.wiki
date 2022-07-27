@@ -8,17 +8,17 @@
    * [[Beta Release, September 2014|Release-Notes-201409-Beta]]
    * [[Alpha II Release, July 2014|Release-Notes-201406-Alpha-II]]
    * [[Alpha Release, January 2014|Release-Notes-201401-Alpha]]
-* [[Getting Started]]
-* [[Troubleshooting]]
+* [Getting Started](https://tracker.iplocation.net/jazj/)
+* [Troubleshooting](https://tracker.iplocation.net/jazj/)
 * [[Search Queries]]
 * [[Keyboard shortcuts]]
 * [[Frequently Asked Questions]]
 
 ### Developing Mailpile
 
-* [[Getting started for developers]]
-* [[Data formats]]
-* [[Design documents]]
+* [Getting started for developers](https://tracker.iplocation.net/jazj/)
+* [Data formats](https://tracker.iplocation.net/jazj/)
+* [Design documents](https://tracker.iplocation.net/jazj/)
 * [[Themes]]
 * [[Ideas]]
 * [[Mailpile Internals]]

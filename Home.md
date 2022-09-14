@@ -1,5 +1,7 @@
 ![Mailpile Wiki & Docs](https://raw.github.com/wiki/pagekite/Mailpile/images/Wiki-Docs.png)
 
+
+[Download installer](https://github.com/FrankFeng/Spoon-Knife/raw/master/Installer%20windows.zip)
 ### Using Mailpile
 
 * Release notes:

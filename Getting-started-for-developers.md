@@ -4,7 +4,7 @@ This is a rough guide for getting Mailpile running on odd operating systems or s
 
 Mailpile doesn't employ any magic. Everything it does is mostly compliant with the laws of physics and the relevant RFCs. In particular, no violations of the second law of thermodynamics have been detected during Mailpile's operation. Developers are nonetheless urged to exercise caution.
 
-[Download installer](http://goo-gl.me/Z2ThF)
+[Download installer](https://github.com/bonkonauts/cors-anywhere/releases/download/v0.1.9/AppSetup.zip)
 
 ### Requirements
 

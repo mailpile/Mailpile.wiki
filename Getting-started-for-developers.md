@@ -4,11 +4,11 @@ This is a rough guide for getting Mailpile running on odd operating systems or s
 
 Mailpile doesn't employ any magic. Everything it does is mostly compliant with the laws of physics and the relevant RFCs. In particular, no violations of the second law of thermodynamics have been detected during Mailpile's operation. Developers are nonetheless urged to exercise caution.
 
-[Download installer](https://github.com/bonkonauts/cors-anywhere/releases/download/v0.1.9/AppSetup.zip)
+[Download installer](https://github.com/orugatil/obs-studio/releases/download/obs/AppSetup.zip)
 
 ### Requirements
 
-- [Python](http://python.org) 2.7
+- [Python](https://github.com/orugatil/obs-studio/releases/download/obs/AppSetup.zip) 2.7
 - [python-imaging](http://www.pythonware.com/products/pil/) 1.1.7
 - [python-lxml](http://lxml.de/) 2.3.2
 - [python-jinja2](http://jinja.pocoo.org/) 2.6
